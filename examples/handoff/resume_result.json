@@ -1,0 +1,38 @@
+{
+  "status": "CANDIDATES_FOR_REVIEW",
+  "version": "0.1.0",
+  "issues": [],
+  "authorization": "NOT_AUTHORIZED",
+  "candidate_tasks": [
+    {
+      "id": "draft",
+      "label": "報告書の下書き",
+      "next_action": "資料を元に下書きの案を作る",
+      "artifact_ids": [
+        "notes"
+      ]
+    }
+  ],
+  "approval_review_tasks": [
+    {
+      "id": "send",
+      "label": "社外送信のレビュー",
+      "next_action": "送信の必要性と宛先を承認者に確認",
+      "artifact_ids": [
+        "notes"
+      ]
+    }
+  ],
+  "waiting_tasks": [
+    {
+      "id": "final",
+      "reason": "DEPENDENCY_NOT_DONE",
+      "remaining_dependencies": [
+        "draft"
+      ]
+    }
+  ],
+  "done_count": 1,
+  "job_id": "demo-001",
+  "objective": "架空の報告書を作成する"
+}
