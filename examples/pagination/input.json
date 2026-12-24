@@ -1,0 +1,8 @@
+{
+  "pages": [
+    {"request_cursor":null,"next_cursor":"sample-page-2","query_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","ok":true,"item_ids":["demo-A","demo-B"]},
+    {"request_cursor":"sample-page-2","next_cursor":null,"query_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","ok":true,"item_ids":["demo-B","demo-D"]}
+  ],
+  "expected_ids":["demo-A","demo-B","demo-C"],
+  "check_order":false
+}
