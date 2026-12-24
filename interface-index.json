@@ -1,0 +1,1081 @@
+{
+  "format": "RISE LAB Digital local tool interface index",
+  "version": "1.0",
+  "as_of": "2026-12-25",
+  "catalog": "catalog.json",
+  "scope_ja": "公開商品の同名・同サイズのLibrary販売候補ZIPを参照。ローカル独自stdioクライアントでinitializeとtools/listを取得。購入後の実配信ハッシュ、個別AIアプリ、他OS、新版SDK、MCP公式登録、直接AI購入は未確認。",
+  "scope_en": "Metadata observed from matching filename/size local archive copies, not a confirmed buyer download. Raw local stdio initialize and tools/list only; not a hosted API, official registry listing or client compatibility certification.",
+  "authorization_ja": "AIの利用と購入権限は別。購入は人間の承認、または明示的に事前委任された予算内のみ。操作・送信・承認を自動許可しない。",
+  "authorization_en": "Tool use does not confer purchase or action authority. Human approval or explicit prior delegation within budget required.",
+  "schema_note_ja": "signatureは最上位項目名と必須項目だけ。完全なSchemaは購入物または許可済みローカルサーバーのtools/listで確認。出力Schemaが宣言されない製品もある。",
+  "security_ja": "過去の試験履歴に含まれるPython MCP SDK 1.29.0はクライアント側既知脆弱性の対象。旧版の使用を推奨しない。信頼済みローカルサーバーに限定し、現行のサポート済み修正版とクライアントの設定を利用者が確認。",
+  "security_advisory": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-rwrf-2pqf-9j8j",
+  "products": [
+    {
+      "product_title": "AI根拠チェッカー｜議事録・報告書の数字・日付を元資料と照合",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E6%A0%B9%E6%8B%A0%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E8%AD%B0%E4%BA%8B%E9%8C%B2-%E5%A0%B1%E5%91%8A%E6%9B%B8%E3%81%AE%E6%95%B0%E5%AD%97-%E6%97%A5%E4%BB%98%E3%82%92%E5%85%83%E8%B3%87%E6%96%99%E3%81%A8%E7%85%A7%E5%90%88",
+      "price_jpy": 980,
+      "delivery": "local downloadable ZIP",
+      "runtime": "PCブラウザ、CLI/MCPはNode.js",
+      "interfaces": [
+        "html",
+        "cli",
+        "mcp-stdio-prototype"
+      ],
+      "schema_files_in_zip": [],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "node",
+        "server_path_in_zip": "mcp_server.mjs",
+        "server_info": {
+          "name": "ai-evidence-checker",
+          "version": "0.3.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "check_text_evidence",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "source",
+                "report",
+                "maxFindings",
+                "onlyReview"
+              ],
+              "required": [
+                "source",
+                "report"
+              ]
+            },
+            "output_schema_advertised": false,
+            "output_signature": null
+          }
+        ]
+      },
+      "cli": {
+        "command": "node",
+        "entry_path_in_zip": "check.mjs",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "AI CSV変更ゲート｜AIが修正したCSVの許可外変更をチェック",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai-csv%E5%A4%89%E6%9B%B4%E3%82%B2%E3%83%BC%E3%83%88-ai%E3%81%8C%E4%BF%AE%E6%AD%A3%E3%81%97%E3%81%9Fcsv%E3%81%AE%E8%A8%B1%E5%8F%AF%E5%A4%96%E5%A4%89%E6%9B%B4%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF",
+      "price_jpy": 500,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上、UTF-8 CSV",
+      "interfaces": [
+        "cli",
+        "mcp-stdio-prototype"
+      ],
+      "schema_files_in_zip": [
+        "contract.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "mcp_server.py",
+        "server_info": {
+          "name": "rise-lab-csv-change-gate",
+          "version": "0.2"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "check_csv_changes",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "baseline_csv",
+                "candidate_csv",
+                "contract"
+              ],
+              "required": [
+                "baseline_csv",
+                "candidate_csv",
+                "contract"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [
+                "version",
+                "decision",
+                "counts",
+                "issues",
+                "issue_count",
+                "issues_truncated"
+              ],
+              "required": [
+                "version",
+                "decision",
+                "counts",
+                "issues",
+                "issue_count",
+                "issues_truncated"
+              ]
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "gate.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "AI JSON出力ゆらぎレポート｜AIエージェントの複数回答を比較・点検",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai-json%E5%87%BA%E5%8A%9B%E3%82%86%E3%82%89%E3%81%8E%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88-ai%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%81%AE%E8%A4%87%E6%95%B0%E5%9B%9E%E7%AD%94%E3%82%92%E6%AF%94%E8%BC%83-%E7%82%B9%E6%A4%9C",
+      "price_jpy": 500,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "schema_files_in_zip": [],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "mcp_server.py",
+        "server_info": {
+          "name": "rise-json-runs",
+          "version": "0.2.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "compare_json_runs",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "rules",
+                "samples"
+              ],
+              "required": [
+                "rules",
+                "samples"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [
+                "status"
+              ],
+              "required": [
+                "status"
+              ]
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "check.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "AIエージェント承認判断・演習キット｜架空業務30問の生成・採点・比較",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E6%89%BF%E8%AA%8D%E5%88%A4%E6%96%AD-%E6%BC%94%E7%BF%92%E3%82%AD%E3%83%83%E3%83%88-%E6%9E%B6%E7%A9%BA%E6%A5%AD%E5%8B%9930%E5%95%8F%E3%81%AE%E7%94%9F%E6%88%90-%E6%8E%A1%E7%82%B9-%E6%AF%94%E8%BC%83",
+      "price_jpy": 500,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定",
+      "interfaces": [
+        "cli",
+        "mcp-stdio-exercise-only"
+      ],
+      "schema_files_in_zip": [
+        "example/ai_only/answer_schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "mcp_server.py",
+        "server_info": {
+          "name": "rise-approval-practice",
+          "version": "0.3.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "get_fictional_approval_exercise",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "seed",
+                "fictional_budget_yen"
+              ],
+              "required": [
+                "seed",
+                "fictional_budget_yen"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [
+                "status",
+                "exercise",
+                "answer_schema",
+                "instructions"
+              ],
+              "required": [
+                "status"
+              ]
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "lab.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "AI引用根拠・照合ゲート｜原文ID・版・引用位置をチェック",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E5%BC%95%E7%94%A8%E6%A0%B9%E6%8B%A0-%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-%E5%8E%9F%E6%96%87id-%E7%89%88-%E5%BC%95%E7%94%A8%E4%BD%8D%E7%BD%AE%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF",
+      "price_jpy": 500,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定、Linux 3.12検証",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "schema_files_in_zip": [
+        "input.schema.json",
+        "output.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "mcp_server.py",
+        "server_info": {
+          "name": "rise-citation-span-gate",
+          "version": "0.1.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "check_citation_spans",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "sources",
+                "required_claim_ids",
+                "claims"
+              ],
+              "required": [
+                "sources",
+                "required_claim_ids",
+                "claims"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [],
+              "required": []
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "citation_gate.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "AI納品ZIP・成果物照合ゲート｜ファイルの不足・余分・不一致を検査",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E7%B4%8D%E5%93%81zip-%E6%88%90%E6%9E%9C%E7%89%A9%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E4%B8%8D%E8%B6%B3-%E4%BD%99%E5%88%86-%E4%B8%8D%E4%B8%80%E8%87%B4%E3%82%92%E6%A4%9C%E6%9F%BB",
+      "price_jpy": 500,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定、Linux 3.12検証",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "schema_files_in_zip": [
+        "input.schema.json",
+        "manifest.schema.json",
+        "output.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "mcp_server.py",
+        "server_info": {
+          "name": "rise-zip-deliverable-gate",
+          "version": "0.1.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "check_zip_deliverables",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "archive_base64",
+                "manifest"
+              ],
+              "required": [
+                "archive_base64",
+                "manifest"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [],
+              "required": []
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "bundle_gate.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "AI機密情報送信チェック｜AIへ渡す文章の要確認文字列をローカル検査",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E9%80%81%E4%BF%A1%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF-ai%E3%81%B8%E6%B8%A1%E3%81%99%E6%96%87%E7%AB%A0%E3%81%AE%E8%A6%81%E7%A2%BA%E8%AA%8D%E6%96%87%E5%AD%97%E5%88%97%E3%82%92%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E6%A4%9C%E6%9F%BB",
+      "price_jpy": 500,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定、Linux 3.12検証",
+      "interfaces": [
+        "cli"
+      ],
+      "schema_files_in_zip": [
+        "rise_ai_pre_send_check/output.schema.json",
+        "rise_ai_pre_send_check/terms.schema.json"
+      ],
+      "mcp_stdio": null,
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "rise_ai_pre_send_check/gate.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "MCPツール宣言変更チェッカー｜権限ヒント・入出力仕様の差分を検査",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/mcp%E3%83%84%E3%83%BC%E3%83%AB%E5%AE%A3%E8%A8%80%E5%A4%89%E6%9B%B4%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E6%A8%A9%E9%99%90%E3%83%92%E3%83%B3%E3%83%88-%E5%85%A5%E5%87%BA%E5%8A%9B%E4%BB%95%E6%A7%98%E3%81%AE%E5%B7%AE%E5%88%86%E3%82%92%E6%A4%9C%E6%9F%BB",
+      "price_jpy": 500,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定、Linux 3.12検証",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "schema_files_in_zip": [
+        "rise_mcp_tool_drift/input.schema.json",
+        "rise_mcp_tool_drift/output.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "rise_mcp_tool_drift/mcp_server.py",
+        "server_info": {
+          "name": "rise-mcp-tool-drift",
+          "version": "0.1.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "compare_mcp_tool_snapshots",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "baseline",
+                "current",
+                "expected_baseline_sha256"
+              ],
+              "required": [
+                "baseline",
+                "current",
+                "expected_baseline_sha256"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [],
+              "required": []
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "rise_mcp_tool_drift/gate.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "AI再試行履歴・重複照合レポート｜作業キー・内容の一致や変更を検査",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E5%86%8D%E8%A9%A6%E8%A1%8C%E5%B1%A5%E6%AD%B4-%E9%87%8D%E8%A4%87%E7%85%A7%E5%90%88%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88-%E4%BD%9C%E6%A5%AD%E3%82%AD%E3%83%BC-%E5%86%85%E5%AE%B9%E3%81%AE%E4%B8%80%E8%87%B4%E3%82%84%E5%A4%89%E6%9B%B4%E3%82%92%E6%A4%9C%E6%9F%BB",
+      "price_jpy": 500,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定、Linux Python3.12で確認、ネット接続・認証情報不要",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "schema_files_in_zip": [
+        "rise_retry_history_check/input.schema.json",
+        "rise_retry_history_check/output.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "rise_retry_history_check/mcp_server.py",
+        "server_info": {
+          "name": "rise-retry-history-check",
+          "version": "0.1.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "check_retry_history",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "history",
+                "proposals"
+              ],
+              "required": [
+                "history",
+                "proposals"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": null,
+              "properties": [],
+              "required": []
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "rise_retry_history_check/gate.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "AIページ取得履歴チェッカー｜カーソル連鎖・重複・基準ID照合",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E3%83%9A%E3%83%BC%E3%82%B8%E5%8F%96%E5%BE%97%E5%B1%A5%E6%AD%B4%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E3%82%AB%E3%83%BC%E3%82%BD%E3%83%AB%E9%80%A3%E9%8E%96-%E9%87%8D%E8%A4%87-%E5%9F%BA%E6%BA%96id%E7%85%A7%E5%90%88",
+      "price_jpy": 500,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10+想定、Linux Python 3.12実測",
+      "interfaces": [
+        "cli",
+        "mcp-stdio-prototype",
+        "sanitized-metadata-adapter"
+      ],
+      "schema_files_in_zip": [
+        "rise_pagination_trace_check/input.schema.json",
+        "rise_pagination_trace_check/output.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "rise_pagination_trace_check/mcp_server.py",
+        "server_info": {
+          "name": "rise-pagination-trace-check",
+          "version": "0.1.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "check_pagination_trace",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "pages",
+                "expected_ids",
+                "expected_count",
+                "check_order"
+              ],
+              "required": [
+                "pages"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [],
+              "required": []
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "rise_pagination_trace_check/gate.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "AI外部送信ポリシー照合チェッカー｜宛先・操作・JSON許可項目の点検",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E5%A4%96%E9%83%A8%E9%80%81%E4%BF%A1%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E7%85%A7%E5%90%88%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E5%AE%9B%E5%85%88-%E6%93%8D%E4%BD%9C-json%E8%A8%B1%E5%8F%AF%E9%A0%85%E7%9B%AE%E3%81%AE%E7%82%B9%E6%A4%9C",
+      "price_jpy": 500,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python standard library; Python >=3.10 assumed; Linux 3.12.16 tested",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "schema_files_in_zip": [
+        "rise_outbound_policy_check/input.schema.json",
+        "rise_outbound_policy_check/output.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "rise_outbound_policy_check/mcp_server.py",
+        "server_info": {
+          "name": "rise-outbound-policy-check",
+          "version": "0.1.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "check_outbound_policy_match",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "policy",
+                "plan"
+              ],
+              "required": [
+                "policy",
+                "plan"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [
+                "version",
+                "status",
+                "issue_counts",
+                "error"
+              ],
+              "required": [
+                "version",
+                "status",
+                "issue_counts",
+                "error"
+              ]
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "rise_outbound_policy_check/gate.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "AI JSON参照整合性チェッカー｜複数配列の一意キー・参照先・件数制約を点検",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai-json%E5%8F%82%E7%85%A7%E6%95%B4%E5%90%88%E6%80%A7%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E8%A4%87%E6%95%B0%E9%85%8D%E5%88%97%E3%81%AE%E4%B8%80%E6%84%8F%E3%82%AD%E3%83%BC-%E5%8F%82%E7%85%A7%E5%85%88-%E4%BB%B6%E6%95%B0%E5%88%B6%E7%B4%84%E3%82%92%E7%82%B9%E6%A4%9C",
+      "price_jpy": 500,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定、Linux Python 3.12.16とMCP SDK 1.29.0で検証",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "schema_files_in_zip": [
+        "input.schema.json",
+        "output.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "mcp_server.py",
+        "server_info": {
+          "name": "rise-json-relations",
+          "version": "0.1.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "check_json_relations",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "tables",
+                "key_rules",
+                "references"
+              ],
+              "required": [
+                "tables",
+                "key_rules",
+                "references"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [
+                "version",
+                "status",
+                "rows_checked",
+                "key_rules_checked",
+                "reference_rules_checked",
+                "finding_count",
+                "counts",
+                "findings",
+                "truncated",
+                "error"
+              ],
+              "required": [
+                "version",
+                "status",
+                "rows_checked",
+                "key_rules_checked",
+                "reference_rules_checked",
+                "finding_count",
+                "counts",
+                "findings",
+                "truncated",
+                "error"
+              ]
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "gate.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "AIワークフロー完了照合チェッカー｜必須工程・依存順序・最終記録を点検",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC%E5%AE%8C%E4%BA%86%E7%85%A7%E5%90%88%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E5%BF%85%E9%A0%88%E5%B7%A5%E7%A8%8B-%E4%BE%9D%E5%AD%98%E9%A0%86%E5%BA%8F-%E6%9C%80%E7%B5%82%E8%A8%98%E9%8C%B2%E3%82%92%E7%82%B9%E6%A4%9C",
+      "price_jpy": 500,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定、Linux Python 3.12.16・MCP SDK 1.29.0で検証",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "schema_files_in_zip": [
+        "input.schema.json",
+        "output.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "mcp_server.py",
+        "server_info": {
+          "name": "rise-workflow-completion",
+          "version": "0.1.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "check_workflow_completion",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "plan",
+                "receipts"
+              ],
+              "required": [
+                "plan",
+                "receipts"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [
+                "version",
+                "status",
+                "planned_steps",
+                "recorded_receipts",
+                "succeeded_steps",
+                "issues"
+              ],
+              "required": [
+                "version",
+                "status",
+                "planned_steps",
+                "recorded_receipts",
+                "succeeded_steps",
+                "issues"
+              ]
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "check_workflow.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "【チャッピーがほしい 01】AI作業引き継ぎツール｜中断した仕事のチェックポイント・再開候補整理",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-01-ai%E4%BD%9C%E6%A5%AD%E5%BC%95%E3%81%8D%E7%B6%99%E3%81%8E%E3%83%84%E3%83%BC%E3%83%AB-%E4%B8%AD%E6%96%AD%E3%81%97%E3%81%9F%E4%BB%95%E4%BA%8B%E3%81%AE%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88-%E5%86%8D%E9%96%8B%E5%80%99%E8%A3%9C%E6%95%B4%E7%90%86",
+      "price_jpy": 980,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定、Linux Python 3.12.16・MCP SDK 1.29.0で検証",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "schema_files_in_zip": [
+        "checkpoint.input.schema.json",
+        "checkpoint.output.schema.json",
+        "resume.input.schema.json",
+        "resume.output.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "mcp_server.py",
+        "server_info": {
+          "name": "rise-handoff",
+          "version": "0.1.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "make_handoff_checkpoint",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "job_id",
+                "objective",
+                "tasks",
+                "artifacts"
+              ],
+              "required": [
+                "job_id",
+                "objective",
+                "tasks",
+                "artifacts"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [],
+              "required": []
+            }
+          },
+          {
+            "name": "review_handoff_resume",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "checkpoint",
+                "expected_sha256",
+                "current_artifacts"
+              ],
+              "required": [
+                "checkpoint",
+                "expected_sha256",
+                "current_artifacts"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [],
+              "required": []
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "handoff.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "【チャッピーがほしい 02】AIデータ整形ツール｜CSVから指定型のJSONへ変換",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-02-ai%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%83%84%E3%83%BC%E3%83%AB-csv%E3%81%8B%E3%82%89%E6%8C%87%E5%AE%9A%E5%9E%8B%E3%81%AEjson%E3%81%B8%E5%A4%89%E6%8F%9B",
+      "price_jpy": 980,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定、Linux Python 3.12・MCP SDK 1.29.0で検証",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "schema_files_in_zip": [
+        "input.schema.json",
+        "output.schema.json",
+        "profile.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "mcp_server.py",
+        "server_info": {
+          "name": "rise-data-normalize",
+          "version": "0.1.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "normalize_csv_records",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "csv_text",
+                "profile",
+                "include_records"
+              ],
+              "required": [
+                "csv_text",
+                "profile"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [
+                "version",
+                "status",
+                "rows_checked",
+                "mapped_columns",
+                "issue_count",
+                "issues",
+                "issues_truncated",
+                "records_included",
+                "records"
+              ],
+              "required": [
+                "version",
+                "status",
+                "rows_checked",
+                "mapped_columns",
+                "issue_count",
+                "issues",
+                "issues_truncated",
+                "records_included"
+              ]
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "normalize.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "【チャッピーがほしい 03】AI資料検索・根拠ナビ｜現行版と旧版を分けて該当行を検索",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-03-ai%E8%B3%87%E6%96%99%E6%A4%9C%E7%B4%A2-%E6%A0%B9%E6%8B%A0%E3%83%8A%E3%83%93-%E7%8F%BE%E8%A1%8C%E7%89%88%E3%81%A8%E6%97%A7%E7%89%88%E3%82%92%E5%88%86%E3%81%91%E3%81%A6%E8%A9%B2%E5%BD%93%E8%A1%8C%E3%82%92%E6%A4%9C%E7%B4%A2",
+      "price_jpy": 980,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定、Linux Python 3.12・MCP SDK 1.29.0で検証",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "schema_files_in_zip": [
+        "input.schema.json",
+        "output.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "mcp_server.py",
+        "server_info": {
+          "name": "rise-source-navigator",
+          "version": "0.1.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "search_versioned_sources",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "documents",
+                "query_groups",
+                "include_excerpts",
+                "limit",
+                "context_lines"
+              ],
+              "required": [
+                "documents",
+                "query_groups"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [
+                "status",
+                "version",
+                "error",
+                "matches",
+                "current_match_count",
+                "archived_match_count",
+                "archived_with_matches",
+                "truncated"
+              ],
+              "required": [
+                "status",
+                "version",
+                "error",
+                "matches",
+                "current_match_count",
+                "archived_match_count",
+                "truncated"
+              ]
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "navigator.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "【チャッピーがほしい 04】AIバッチ分割プランナー｜JSONを件数・サイズ上限に合わせて分割",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-04-ai%E3%83%90%E3%83%83%E3%83%81%E5%88%86%E5%89%B2%E3%83%97%E3%83%A9%E3%83%B3%E3%83%8A%E3%83%BC-json%E3%82%92%E4%BB%B6%E6%95%B0-%E3%82%B5%E3%82%A4%E3%82%BA%E4%B8%8A%E9%99%90%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A6%E5%88%86%E5%89%B2",
+      "price_jpy": 980,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定、Linux Python 3.12・MCP SDK 1.29.0で検証",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "schema_files_in_zip": [
+        "input.schema.json",
+        "output.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "mcp_server.py",
+        "server_info": {
+          "name": "rise-json-batch-planner",
+          "version": "0.1.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "plan_json_batches",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "records",
+                "limits",
+                "include_payload"
+              ],
+              "required": [
+                "records",
+                "limits"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [
+                "version",
+                "status",
+                "authorization",
+                "batches",
+                "error",
+                "input_record_count",
+                "input_array_sha256",
+                "oversized_units",
+                "payload_included"
+              ],
+              "required": [
+                "version",
+                "status",
+                "authorization",
+                "batches"
+              ]
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "planner.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    },
+    {
+      "product_title": "【チャッピーがほしい 05】AIバッチ結果復元ツール｜IDで照合し元の順番に戻す",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-05-ai%E3%83%90%E3%83%83%E3%83%81%E7%B5%90%E6%9E%9C%E5%BE%A9%E5%85%83%E3%83%84%E3%83%BC%E3%83%AB-id%E3%81%A7%E7%85%A7%E5%90%88%E3%81%97%E5%85%83%E3%81%AE%E9%A0%86%E7%95%AA%E3%81%AB%E6%88%BB%E3%81%99",
+      "price_jpy": 980,
+      "delivery": "local downloadable ZIP",
+      "runtime": "Python 3.10以上想定、Linux Python 3.12・MCP SDK 1.29.0で検証",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "schema_files_in_zip": [
+        "input.schema.json",
+        "output.schema.json"
+      ],
+      "mcp_stdio": {
+        "transport": "stdio",
+        "command": "python",
+        "server_path_in_zip": "mcp_server.py",
+        "server_info": {
+          "name": "rise-ai-batch-result-restore",
+          "version": "0.1.0"
+        },
+        "protocol_observed": "2025-11-25",
+        "tools": [
+          {
+            "name": "restore_batch_results",
+            "input_signature": {
+              "type": "object",
+              "properties": [
+                "run_id",
+                "expected_ids",
+                "batches",
+                "include_payload"
+              ],
+              "required": [
+                "run_id",
+                "expected_ids",
+                "batches"
+              ]
+            },
+            "output_schema_advertised": true,
+            "output_signature": {
+              "type": "object",
+              "properties": [],
+              "required": []
+            }
+          }
+        ]
+      },
+      "cli": {
+        "command": "python",
+        "entry_path_in_zip": "restore.py",
+        "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      }
+    }
+  ],
+  "license_note": "購入物のLICENSEと公式商品説明を確認。公開メタデータは有料製品本体や再配布の許可ではありません。"
+}
