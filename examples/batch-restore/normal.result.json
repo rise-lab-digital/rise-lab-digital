@@ -1,0 +1,51 @@
+{
+  "version": "0.1.0",
+  "status": "READY",
+  "authorization": "NOT_AUTHORIZED",
+  "expected_count": 3,
+  "received_item_count": 3,
+  "expected_manifest_sha256": "747735127954996b2bb8ed6f579e66a4e82f25659dc047dfb59a162d39538d58",
+  "issues": [],
+  "mapping": [
+    {
+      "expected_index": 0,
+      "batch_index": 1,
+      "item_index": 0
+    },
+    {
+      "expected_index": 1,
+      "batch_index": 1,
+      "item_index": 1
+    },
+    {
+      "expected_index": 2,
+      "batch_index": 0,
+      "item_index": 0
+    }
+  ],
+  "payload_included": true,
+  "assembled_sha256": "7b72e06d9a8eb43ecadc39a5918205853f68fab1fadc02e0ce7f3b7ce054172c",
+  "items": [
+    {
+      "id": "A",
+      "value": {
+        "label": "資料一",
+        "count": 1
+      }
+    },
+    {
+      "id": "B",
+      "value": {
+        "label": "資料二",
+        "count": 2
+      }
+    },
+    {
+      "id": "C",
+      "value": {
+        "label": "資料三",
+        "count": 3
+      }
+    }
+  ]
+}
