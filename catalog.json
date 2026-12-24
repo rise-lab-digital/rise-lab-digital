@@ -192,5 +192,34 @@
       ],
       "online_store_url": "https://rise-lab-digital.myshopify.com/products/ai%E5%A4%96%E9%83%A8%E9%80%81%E4%BF%A1%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E7%85%A7%E5%90%88%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E5%AE%9B%E5%85%88-%E6%93%8D%E4%BD%9C-json%E8%A8%B1%E5%8F%AF%E9%A0%85%E7%9B%AE%E3%81%AE%E7%82%B9%E6%A4%9C"
     }
+  ],
+  "examples": [
+    {
+      "name": "Cursor pagination trace",
+      "path": "examples/pagination/README.md",
+      "files": [
+        "examples/pagination/input.json",
+        "examples/pagination/result.json"
+      ],
+      "kind": "synthetic_input_and_actual_cli_output",
+      "paid_executable_included": false,
+      "product_title": "AIページ取得履歴チェッカー｜カーソル連鎖・重複・基準ID照合",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E3%83%9A%E3%83%BC%E3%82%B8%E5%8F%96%E5%BE%97%E5%B1%A5%E6%AD%B4%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E3%82%AB%E3%83%BC%E3%82%BD%E3%83%AB%E9%80%A3%E9%8E%96-%E9%87%8D%E8%A4%87-%E5%9F%BA%E6%BA%96id%E7%85%A7%E5%90%88",
+      "hosted_mcp": false
+    },
+    {
+      "name": "Outbound policy check",
+      "path": "examples/outbound/README.md",
+      "files": [
+        "examples/outbound/policy.json",
+        "examples/outbound/plan.json",
+        "examples/outbound/result.json"
+      ],
+      "kind": "synthetic_input_and_actual_cli_output",
+      "paid_executable_included": false,
+      "product_title": "AI外部送信ポリシー照合チェッカー｜宛先・操作・JSON許可項目の点検",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E5%A4%96%E9%83%A8%E9%80%81%E4%BF%A1%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E7%85%A7%E5%90%88%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E5%AE%9B%E5%85%88-%E6%93%8D%E4%BD%9C-json%E8%A8%B1%E5%8F%AF%E9%A0%85%E7%9B%AE%E3%81%AE%E7%82%B9%E6%A4%9C",
+      "hosted_mcp": false
+    }
   ]
 }
