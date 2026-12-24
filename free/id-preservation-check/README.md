@@ -1,0 +1,53 @@
+# CSV→JSON ID保持チェック / ID preservation check (free)
+
+CSV→JSONの変換後に、指定した1つのID列が文字列のまま、順序も含めて原文と一致しているか点検する無料のローカルCLIです。例: 商品ID `0001` が数値 `1` に変化していないか。販売用の実行コードを抜き出したものではなく、独立して作成した限定ツールです。
+
+## すぐ試す（架空データ）
+
+Python 3.10以上想定、追加ライブラリ不要。コードを確認してから、同じフォルダで実行します。
+
+```sh
+python3 check_ids.py --demo match
+python3 check_ids.py --demo review
+```
+
+実測結果（Linux Python 3.12）:
+
+```json
+{"version":"1.0.0","status":"MATCH","csv_rows":2,"json_rows":2,"issues":[],"approval_granted":false}
+```
+
+```json
+{"version":"1.0.0","status":"REVIEW","csv_rows":2,"json_rows":2,"issues":[{"code":"JSON_ID_NOT_STRING","side":"json","row":1},{"code":"ID_CHANGED_OR_REORDERED","side":"both","row":2}],"approval_granted":false}
+```
+
+## 自分のファイルを照合する
+
+```sh
+python3 check_ids.py --csv before.csv --json after.json --csv-column 商品ID --json-field item_id
+```
+
+CSVはヘッダーありUTF-8（BOM可）、JSONはオブジェクトの単一配列。どちらも最大128 KiB、データ行最大200、CSV最大40列、ID最大128文字。IDは空ではなく、一意で順序も維持される用途を想定。重複や行の並び替えが意図的な場合はREVIEWになります。ID値やファイル名は結果に出しません（ただし利用者のAI実行環境等が入力・引数を処理する点に注意）。入力のファイルは変更しません。通信・データ送信・購入や承認を行う機能はありません。
+
+- 終了コード0: MATCH（指定1列の検査条件と一致）
+- 終了コード1: REVIEW（要確認）
+- 終了コード2: INVALID_INPUT（入力エラー）
+- MATCHは変換全体の正しさ・安全性・正式承認を意味しません。ID以外の型・値の変化、事実、金額、Unicode正規化、機密情報は評価しません。
+- Windows/macOS/個別AIアプリ未検証。ローカルCLIのみ。MCPレジストリ掲載・ホストAPIなし。
+- [機械可読仕様](tool.json) / [出力JSON Schema](output.schema.json)
+- テスト: `python3 -m unittest -v`（29件実測合格）。利用者の環境でも再実行できます。
+
+## 利用条件
+
+この独立した無料CLIは個人・業務で無償実行・評価できます。販売用商品のコード・配信ファイル・ライセンスは含みません。本サンプルの権利はRISE LAB Digitalに留保され、再販売・再配布・改変配布の追加許諾を付与するものではありません（GitHubの利用規約に基づく利用を妨げません）。現場のデータ管理・承認は利用者が行ってください。
+
+## より広い型指定変換が必要な場合
+
+無料版は**既存の変換結果を1項目だけ照合**し、変換自体はしません。複数列の対応表、整数・小数・日付・真偽値等の型付き変換とレコード出力が必要なら、独立した有料製品の仕様を比較できます。
+
+- [AIデータ整形ツール（980円・買い切り）](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-02-ai%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%83%84%E3%83%BC%E3%83%AB-csv%E3%81%8B%E3%82%89%E6%8C%87%E5%AE%9A%E5%9E%8B%E3%81%AEjson%E3%81%B8%E5%A4%89%E6%8F%9B) — 現行版と対応環境・制約を購入前にご確認ください。無料版だけで足りる場合は購入不要です。
+- [有料版の実行済み架空例](../../examples/data-normalize/README.md)
+
+AIが利用者になる場合でも、購入には人の承認または明示的な事前委任と予算が必要です。自動購入は未検証です。
+
+English: Free independent read-only CLI to check whether a single unique ID field was preserved exactly as an ordered sequence of strings after CSV-to-JSON conversion. No network operations, paid code, conversion, purchase or approval functions. See tool.json, output.schema.json and test_check_ids.py. No external dependencies; tested on Linux Python 3.12, not tested on Windows/macOS or individual AI clients.
