@@ -1,0 +1,90 @@
+{
+  "name": "check_csv_json_ids",
+  "version": "1.0.0",
+  "description": "Read-only exact ordered single-field string ID comparison after CSV-to-JSON conversion",
+  "description_ja": "CSV→JSON変換後の一意IDを文字列・順序込みで照合",
+  "interface": "cli",
+  "runtime": "Python >=3.10 target; tested Linux Python 3.12",
+  "dependencies": [],
+  "entrypoint": "check_ids.py",
+  "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "csv",
+      "json",
+      "csv_column",
+      "json_field"
+    ],
+    "properties": {
+      "csv": {
+        "type": "string",
+        "description": "Path to a user-authorized local UTF-8 CSV file, max 128 KiB"
+      },
+      "json": {
+        "type": "string",
+        "description": "Path to a user-authorized local JSON array file, max 128 KiB"
+      },
+      "csv_column": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      },
+      "json_field": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    }
+  },
+  "argumentMapping": {
+    "csv": "--csv",
+    "json": "--json",
+    "csv_column": "--csv-column",
+    "json_field": "--json-field"
+  },
+  "outputSchemaFile": "output.schema.json",
+  "exitCodes": {
+    "0": "MATCH (not approval)",
+    "1": "REVIEW",
+    "2": "INVALID_INPUT"
+  },
+  "limits": {
+    "max_input_bytes": 131072,
+    "max_rows": 200,
+    "max_csv_columns": 40,
+    "max_id_chars": 128,
+    "unique_ids_expected": true,
+    "order_preserved": true,
+    "scope": "one field only, no conversion or business validity evaluation"
+  },
+  "authorization": {
+    "local_file_access": "explicitly authorized input files only",
+    "purchase": false,
+    "external_network": false,
+    "writes_input": false
+  },
+  "price": {
+    "currency": "JPY",
+    "amount": 0,
+    "registration_needed": false,
+    "authentication": "none",
+    "additional_runtime_fees": "none from this CLI; execution environment may have its own costs"
+  },
+  "license": "Free execution/evaluation for personal or business use; all other rights reserved, no additional redistribution or modified distribution permission",
+  "sample": [
+    "python3",
+    "check_ids.py",
+    "--demo",
+    "review"
+  ],
+  "mcp_registry_registered": false,
+  "hosted_api": false,
+  "related_product": {
+    "title": "【チャッピーがほしい 02】AIデータ整形ツール｜CSVから指定型のJSONへ変換",
+    "price_jpy": 980,
+    "url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-02-ai%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%83%84%E3%83%BC%E3%83%AB-csv%E3%81%8B%E3%82%89%E6%8C%87%E5%AE%9A%E5%9E%8B%E3%81%AEjson%E3%81%B8%E5%A4%89%E6%8F%9B",
+    "relationship": "independent paid typed CSV-to-JSON conversion; not needed for this free check",
+    "direct_agent_purchase_verified": false
+  }
+}
