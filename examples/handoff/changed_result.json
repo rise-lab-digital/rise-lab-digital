@@ -1,0 +1,15 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "version": "0.1.0",
+  "issues": [
+    {
+      "code": "ARTIFACT_CHANGED",
+      "id": "notes"
+    }
+  ],
+  "authorization": "NOT_AUTHORIZED",
+  "candidate_tasks": [],
+  "approval_review_tasks": [],
+  "waiting_tasks": [],
+  "done_count": 1
+}
