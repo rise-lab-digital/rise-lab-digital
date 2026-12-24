@@ -1,0 +1,10 @@
+{
+  "error": null,
+  "issue_counts": {
+    "INTEGER_RANGE": 1,
+    "STRING_NOT_ENUM": 1,
+    "UNLISTED_FIELD": 1
+  },
+  "status": "REVIEW",
+  "version": "0.1.0"
+}
