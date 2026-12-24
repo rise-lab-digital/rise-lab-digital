@@ -1,0 +1,18 @@
+{
+  "version": "0.1.0",
+  "status": "HOLD",
+  "authorization": "NOT_AUTHORIZED",
+  "expected_count": 3,
+  "received_item_count": 3,
+  "expected_manifest_sha256": "747735127954996b2bb8ed6f579e66a4e82f25659dc047dfb59a162d39538d58",
+  "issues": [
+    {
+      "code": "ITEM_ERROR",
+      "batch_index": 1,
+      "item_index": 1,
+      "expected_index": 1
+    }
+  ],
+  "mapping": [],
+  "payload_included": false
+}
