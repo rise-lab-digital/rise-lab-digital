@@ -1,0 +1,1 @@
+{"version": "0.1.0", "status": "REVIEW", "page_count": 2, "item_count": 4, "unique_count": 3, "baseline_mode": "IDS", "issues": [{"code": "DUPLICATE_ACROSS_PAGES", "page": 2, "count": 1}, {"code": "BASELINE_IDS_MISSING", "count": 1}, {"code": "BASELINE_IDS_UNEXPECTED", "count": 1}]}
