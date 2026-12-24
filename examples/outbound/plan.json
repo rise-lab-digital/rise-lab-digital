@@ -1,0 +1,14 @@
+{
+  "destination_id": "sample.summary",
+  "operation_id": "send_metrics",
+  "payload": {
+    "category": "daily",
+    "items": [
+      {
+        "count": 1200,
+        "complete": true,
+        "unlisted": "SYNTHETIC"
+      }
+    ]
+  }
+}
