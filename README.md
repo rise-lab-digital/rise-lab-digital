@@ -22,6 +22,8 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 
 無料デモは架空の入力と実際のCLI出力を読める資料です。実行用コードやホストされたMCPサービスは含みません。現場のルールや基準データの設定、実際の承認は別途必要です。
 
+- **先頭ゼロ付きID・小数表現・型付きCSV→JSON変換** (Typed CSV-to-JSON)：[AIデータ整形ツール](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-02-ai%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%83%84%E3%83%BC%E3%83%AB-csv%E3%81%8B%E3%82%89%E6%8C%87%E5%AE%9A%E5%9E%8B%E3%81%AEjson%E3%81%B8%E5%A4%89%E6%8F%9B) / [架空の正常・異常デモ](examples/data-normalize/README.md)
+
 ## Products / 製品一覧
 
 - [AI根拠チェッカー｜議事録・報告書の数字・日付を元資料と照合](https://rise-lab-digital.myshopify.com/products/ai%E6%A0%B9%E6%8B%A0%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E8%AD%B0%E4%BA%8B%E9%8C%B2-%E5%A0%B1%E5%91%8A%E6%9B%B8%E3%81%AE%E6%95%B0%E5%AD%97-%E6%97%A5%E4%BB%98%E3%82%92%E5%85%83%E8%B3%87%E6%96%99%E3%81%A8%E7%85%A7%E5%90%88) — 980円：AI文章に現れる数字・日付・単位を元テキストと照合
