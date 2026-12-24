@@ -191,6 +191,25 @@
         "500KB、最大32ルート、JSON深さ20、規則深さ12、小数型・ワイルドカード未対応、Windows/macOS・個別AIアプリ未検証"
       ],
       "online_store_url": "https://rise-lab-digital.myshopify.com/products/ai%E5%A4%96%E9%83%A8%E9%80%81%E4%BF%A1%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E7%85%A7%E5%90%88%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E5%AE%9B%E5%85%88-%E6%93%8D%E4%BD%9C-json%E8%A8%B1%E5%8F%AF%E9%A0%85%E7%9B%AE%E3%81%AE%E7%82%B9%E6%A4%9C"
+    },
+    {
+      "title": "AI JSON参照整合性チェッカー｜複数配列の一意キー・参照先・件数制約を点検",
+      "price_jpy": 500,
+      "purpose": "単一JSON内の複数配列で指定キーの重複・参照先・親子件数の条件を検査する。",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "runtime": "Python 3.10以上想定、Linux Python 3.12.16とMCP SDK 1.29.0で検証",
+      "limits": [
+        "最大入力2MB、合計1万行、32表/各32規則、詳細300件",
+        "指定した関係だけを点検。正しさ・安全・業務承認を保証しない",
+        "データの書換え、外部接続、認証なし。独立管理されたルールが必要",
+        "Windows/macOS・個別AIアプリ・実購入配信未検証"
+      ],
+      "tool_name": "check_json_relations",
+      "version": "0.1.0",
+      "online_store_url": "https://rise-lab-digital.myshopify.com/products/ai-json%E5%8F%82%E7%85%A7%E6%95%B4%E5%90%88%E6%80%A7%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E8%A4%87%E6%95%B0%E9%85%8D%E5%88%97%E3%81%AE%E4%B8%80%E6%84%8F%E3%82%AD%E3%83%BC-%E5%8F%82%E7%85%A7%E5%85%88-%E4%BB%B6%E6%95%B0%E5%88%B6%E7%B4%84%E3%82%92%E7%82%B9%E6%A4%9C"
     }
   ],
   "examples": [
