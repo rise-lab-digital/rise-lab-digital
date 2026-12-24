@@ -1,0 +1,47 @@
+{
+  "policy_version": "1",
+  "routes": [
+    {
+      "destination_id": "sample.summary",
+      "operation_id": "send_metrics",
+      "payload_rule": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "weekly",
+              "monthly"
+            ],
+            "max_length": 16
+          },
+          "items": {
+            "type": "array",
+            "max_items": 3,
+            "items": {
+              "type": "object",
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "complete": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "count",
+                "complete"
+              ]
+            }
+          }
+        },
+        "required": [
+          "category",
+          "items"
+        ]
+      }
+    }
+  ]
+}
