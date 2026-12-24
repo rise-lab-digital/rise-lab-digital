@@ -5,6 +5,9 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 
 - 公式ショップ: https://rise-lab-digital.myshopify.com/
 - [機械可読の商品一覧 (JSON)](catalog.json)
+- [実取得したローカルツール名・入力項目・起動ファイル一覧 (JSON)](interface-index.json) — 17商品18 MCPツール（ローカルstdioの初期化・一覧を確認）、1商品はCLIのみ。公開APIや個別AIアプリ互換の保証ではありません。
+
+過去の製品試験記録に登場する Python MCP SDK 1.29.0 はクライアント側の既知問題の対象です。[公式注意事項](https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-rwrf-2pqf-9j8j)を確認し、旧版を導入せず、現行のサポート済み修正版・信頼済みローカルサーバーを利用してください。
 - [外部送信ポリシー照合の架空デモ](examples/outbound/README.md)
 - [APIページ取得履歴の架空デモ](examples/pagination/README.md)
 
