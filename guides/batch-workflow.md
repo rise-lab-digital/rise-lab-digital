@@ -1,5 +1,5 @@
 # AIエージェントのバッチ処理が途中で止まったとき：JSON分割・再開・結果復元
-English summary: a practical, non-executing guide for preparing typed input, planning batches, recording work checkpoints and reconciling out-of-order results. The linked samples are actual standalone CLI demonstrations using fictional data, not an end-to-end integration or hosted API.
+English summary: a practical, non-executing guide for preparing typed input, planning batches, recording work checkpoints and reconciling out-of-order results. The linked samples are actual standalone CLI demonstrations using fictional data; the five-record exercise below also manually passes local JSON between tools with simulated processing. Neither is automatic product integration or a hosted API.
 
 100件の資料をAIに処理してもらう途中で止まったとき、残りをどうやって再開するか。返答が順不同だったら、どの結果を採用するか。件数が合うだけでは、同じIDを二度処理したことや別のIDの欠落はわかりません。
 
@@ -27,6 +27,24 @@ English summary: a practical, non-executing guide for preparing typed input, pla
 
 [バッチ結果復元の実行例](../examples/batch-restore/README.md) は、期待順A→B→Cに対してC→A→Bの順に受領する例です。Bが失敗した別例ではHOLDとなり、部分出力を採用しません。結果の中身の正確さは別の点検が必要です。
 
+## 5件の架空集計を手動でつないだ実行例（2026-12-25）
+
+各ツールのローカルCLIをJSONファイルで手動相当の受け渡しにより使用しました。架空の商品ID 0001〜0005、個数・単価を型指定し、2件・2件・1件の3バッチに分け、各配列の出力バイト数とSHA-256を照合。処理部分はローカルで小数計算を行う模擬処理であり、外部AI/APIへの依頼ではありません。バッチ順と各バッチ内の件順を逆にしても、独立した期待ID順に復元でき、事前に用意した5件の期待金額とも一致しました。正常手順5回の結果は同一でした。
+
+| 意図的に混ぜた異常 | 実際の結果 |
+|---|---|
+| 型に適合しない個数 | 02: REVIEW |
+| 1件も収まらない有効なサイズ上限 | 04: NO_PLAN |
+| 結果の欠落・重複・別run ID・未知ID・エラー（各別入力） | 05: すべてHOLD、結果配列なし |
+| 正しい入力型だが商品IDが重複 | 02: READY。独立した期待ID一覧の照合で拒否 |
+| 正しいIDだが計算結果の金額が誤り | 05: READY。独立した期待金額の照合で拒否 |
+| 中断後の成果物が同サイズのまま変更 | 01: REVIEW_REQUIRED、再開候補なし |
+| ZIP内の同サイズ改変・不足・余分（各別入力） | ZIP照合ゲート: REVIEW |
+
+最後に[AI納品ZIP・成果物照合ゲート（500円）](https://rise-lab-digital.myshopify.com/products/ai%E7%B4%8D%E5%93%81zip-%E6%88%90%E6%9E%9C%E7%89%A9%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E4%B8%8D%E8%B6%B3-%E4%BD%99%E5%88%86-%E4%B8%8D%E4%B8%80%E8%87%B4%E3%82%92%E6%A4%9C%E6%9F%BB)で、別管理の期待ファイル内容から作ったサイズ・SHA-256の一覧に照らし、正常ZIPはMATCHEDと判定しました。いずれも自動承認ではありません。正しい金額などの意味的・業務的確認は独立した基準が必要です。
+
+この小さな架空例はPython標準ライブラリだけでも同じ期待値と重複拒否を実現できました。複雑な反復処理での導入時間・人的工数・経済効果は未測定。必要な工程だけ無料例と比較して選んでください。全ツール間の自動連携や外部AIでの動作は未検証です。
+
 ## どの工程だけ改善したいか
 
 | 作業 | 無料確認例 | 買い切りの商品（必要な工程だけ） |
@@ -36,6 +54,6 @@ English summary: a practical, non-executing guide for preparing typed input, pla
 | 中断時の確認・再開候補を整理 | [正常・資料変更](../examples/handoff/README.md) | [01 AI作業引き継ぎツール・980円](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-01-ai%E4%BD%9C%E6%A5%AD%E5%BC%95%E3%81%8D%E7%B6%99%E3%81%8E%E3%83%84%E3%83%BC%E3%83%AB-%E4%B8%AD%E6%96%AD%E3%81%97%E3%81%9F%E4%BB%95%E4%BA%8B%E3%81%AE%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88-%E5%86%8D%E9%96%8B%E5%80%99%E8%A3%9C%E6%95%B4%E7%90%86) |
 | 順不同・不足した結果を照合 | [READY・HOLD](../examples/batch-restore/README.md) | [05 AIバッチ結果復元ツール・980円](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-05-ai%E3%83%90%E3%83%83%E3%83%81%E7%B5%90%E6%9E%9C%E5%BE%A9%E5%85%83%E3%83%84%E3%83%BC%E3%83%AB-id%E3%81%A7%E7%85%A7%E5%90%88%E3%81%97%E5%85%83%E3%81%AE%E9%A0%86%E7%95%AA%E3%81%AB%E6%88%BB%E3%81%99) |
 
-例は各ツールの個別実行結果で、四つが自動連携するパッケージではありません。入力の受け渡し・基準データ・依頼の正しさ・実行許可は利用者が管理する必要があります。すべて揃える必要はありません。無料サンプルは実行用本体ではありません。
+個別実行例と手動受け渡しの検証であり、自動連携パッケージではありません。入力の受け渡し・基準データ・依頼の正しさ・実行許可は利用者が管理する必要があります。すべて揃える必要はありません。無料サンプルは実行用本体ではありません。
 
 AIは利用者、人または会社は導入者・購入承認者です。AIの購入は明示された委任と予算が必要であり、自動購入は未検証です。個別の環境・制約・価格（2026-12-24時点）はリンク先と[公開カタログ](../catalog.json)を確認してください。
