@@ -1,0 +1,69 @@
+{
+  "status": "CHECKPOINT_CREATED",
+  "version": "0.1.0",
+  "checkpoint": {
+    "format": "rise.handoff.v1",
+    "state": {
+      "job_id": "demo-001",
+      "objective": "架空の報告書を作成する",
+      "artifacts": [
+        {
+          "id": "notes",
+          "sha256": "6662d983b009b7619f7893f45ff7eaf0115df13bc52ca1f62460a59720cf446b",
+          "bytes": 47
+        }
+      ],
+      "tasks": [
+        {
+          "id": "collect",
+          "label": "資料取得",
+          "status": "done",
+          "depends_on": [],
+          "artifact_ids": [
+            "notes"
+          ],
+          "next_action": "取得済み資料を保持",
+          "approval_required": false
+        },
+        {
+          "id": "draft",
+          "label": "報告書の下書き",
+          "status": "pending",
+          "depends_on": [
+            "collect"
+          ],
+          "artifact_ids": [
+            "notes"
+          ],
+          "next_action": "資料を元に下書きの案を作る",
+          "approval_required": false
+        },
+        {
+          "id": "send",
+          "label": "社外送信のレビュー",
+          "status": "pending",
+          "depends_on": [
+            "collect"
+          ],
+          "artifact_ids": [
+            "notes"
+          ],
+          "next_action": "送信の必要性と宛先を承認者に確認",
+          "approval_required": true
+        },
+        {
+          "id": "final",
+          "label": "最終確認",
+          "status": "pending",
+          "depends_on": [
+            "draft"
+          ],
+          "artifact_ids": [],
+          "next_action": "下書き確認後に最終レビューを準備",
+          "approval_required": false
+        }
+      ]
+    }
+  },
+  "sha256": "a450b3a372e777a2cf5f7dc3159763471327a669754be49c928cfc3415ab71f7"
+}
