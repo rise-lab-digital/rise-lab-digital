@@ -1,0 +1,43 @@
+{
+  "run_id": "synthetic-run-01",
+  "expected_ids": [
+    "A",
+    "B",
+    "C"
+  ],
+  "batches": [
+    {
+      "run_id": "synthetic-run-01",
+      "batch_id": "b02",
+      "items": [
+        {
+          "id": "C",
+          "status": "ok",
+          "value": {
+            "label": "資料三",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "synthetic-run-01",
+      "batch_id": "b01",
+      "items": [
+        {
+          "id": "A",
+          "status": "ok",
+          "value": {
+            "label": "資料一",
+            "count": 1
+          }
+        },
+        {
+          "id": "B",
+          "status": "error"
+        }
+      ]
+    }
+  ],
+  "include_payload": true
+}
