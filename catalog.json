@@ -228,6 +228,29 @@
       "tool_name": "check_workflow_completion",
       "version": "0.1.0",
       "online_store_url": "https://rise-lab-digital.myshopify.com/products/ai%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC%E5%AE%8C%E4%BA%86%E7%85%A7%E5%90%88%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E5%BF%85%E9%A0%88%E5%B7%A5%E7%A8%8B-%E4%BE%9D%E5%AD%98%E9%A0%86%E5%BA%8F-%E6%9C%80%E7%B5%82%E8%A8%98%E9%8C%B2%E3%82%92%E7%82%B9%E6%A4%9C"
+    },
+    {
+      "title": "【チャッピーがほしい 01】AI作業引き継ぎツール｜中断した仕事のチェックポイント・再開候補整理",
+      "price_jpy": 980,
+      "series": "チャッピーがほしい",
+      "purpose": "AI作業状態のチェックポイント生成・独立保存ダイジェストと成果物の照合・次の確認候補と承認確認の分離",
+      "interfaces": [
+        "cli",
+        "mcp-stdio"
+      ],
+      "runtime": "Python 3.10以上想定、Linux Python 3.12.16・MCP SDK 1.29.0で検証",
+      "limits": [
+        "各JSON入力700000バイト、最大150作業・200成果物、CLI明示ファイル64MiB/点",
+        "独立管理した基準SHA256と最新成果物マニフェストが必要。入力文はデータとして扱う",
+        "実行・権限付与・セッション復元・真正性・匿名化・成果物品質の保証なし",
+        "Windows/macOS実機・個別AIアプリ・実購入配信未検証"
+      ],
+      "tool_names": [
+        "make_handoff_checkpoint",
+        "review_handoff_resume"
+      ],
+      "version": "0.1.0",
+      "online_store_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-01-ai%E4%BD%9C%E6%A5%AD%E5%BC%95%E3%81%8D%E7%B6%99%E3%81%8E%E3%83%84%E3%83%BC%E3%83%AB-%E4%B8%AD%E6%96%AD%E3%81%97%E3%81%9F%E4%BB%95%E4%BA%8B%E3%81%AE%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88-%E5%86%8D%E9%96%8B%E5%80%99%E8%A3%9C%E6%95%B4%E7%90%86"
     }
   ],
   "examples": [
