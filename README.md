@@ -60,6 +60,10 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 
 - [型付き入力・分割・引き継ぎ・結果復元の使い分け](guides/batch-workflow.md)：個別の実行例と、どの工程にどのツールが必要かを確認できます。
 
+## 納品ZIPの無料実行例 / ZIP delivery verification
+
+- [ZIPの破損検査だけでは分からない成果物の過不足・同一サイズ変更](examples/zip-delivery/README.md)：実際の6条件の比較と、SHA未指定での見逃し例（実行本体なし）。
+
 ## 作業引き継ぎの無料実行例 / Work handoff demo
 
 - [架空のチェックポイント・正常再開候補・成果物変更時の検知結果](examples/handoff/README.md)：AI作業引き継ぎツールの販売版で実行した入出力例（実行本体なし）。
