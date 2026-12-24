@@ -68,6 +68,10 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 
 - [成功・失敗を含む架空の順不同結果とCLI出力](examples/batch-restore/README.md)：期待ID順への復元、失敗時の全件保留。実行本体なし。
 
+## 写真・ポスター納品前の無料ガイド / Visual delivery review
+
+- [AIで作成した写真・ポスターの納品前チェック](guides/visual-delivery-review.md)：原写真と金額・日時・条件を保全するための手順。販売中の照合ツールへの導線付き。
+
 ## Use and purchase / 利用と購入
 
 商品によってCLI・MCP・HTML等の方式が異なります。個別の対応環境、上限、制約は商品ページとカタログを確認してください。
