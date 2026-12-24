@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ID preservation check response",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "status",
+        "csv_rows",
+        "json_rows",
+        "issues",
+        "approval_granted"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0.0"
+        },
+        "status": {
+          "enum": [
+            "MATCH",
+            "REVIEW"
+          ]
+        },
+        "csv_rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "json_rows": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "side"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "ROW_COUNT_MISMATCH",
+                  "CSV_ID_EMPTY_OR_TOO_LONG",
+                  "DUPLICATE_ID",
+                  "JSON_ID_MISSING",
+                  "JSON_ID_NOT_STRING",
+                  "JSON_ID_EMPTY_OR_TOO_LONG",
+                  "ID_CHANGED_OR_REORDERED"
+                ]
+              },
+              "side": {
+                "enum": [
+                  "csv",
+                  "json",
+                  "both"
+                ]
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 200
+              }
+            }
+          }
+        },
+        "approval_granted": {
+          "const": false
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "MATCH"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "issues": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "REVIEW"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "issues": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "status",
+        "error",
+        "approval_granted"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0.0"
+        },
+        "status": {
+          "const": "INVALID_INPUT"
+        },
+        "error": {
+          "type": "string"
+        },
+        "approval_granted": {
+          "const": false
+        }
+      }
+    }
+  ]
+}
