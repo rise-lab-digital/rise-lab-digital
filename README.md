@@ -5,6 +5,7 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 
 - 公式ショップ: https://rise-lab-digital.myshopify.com/
 - [機械可読の商品一覧 (JSON)](catalog.json)
+- **無料で実行できるCLI**：[CSV→JSON ID保持チェック](free/id-preservation-check/README.md) / [AI用の入出力仕様](free/id-preservation-check/tool.json) — 先頭ゼロ・ID型・順序・件数の1列照合。独立した無料ツール、追加API契約不要。
 - [実取得したローカルツール名・入力項目・起動ファイル一覧 (JSON)](interface-index.json) — 17商品18 MCPツール（ローカルstdioの初期化・一覧を確認）、1商品はCLIのみ。公開APIや個別AIアプリ互換の保証ではありません。
 
 過去の製品試験記録に登場する Python MCP SDK 1.29.0 はクライアント側の既知問題の対象です。[公式注意事項](https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-rwrf-2pqf-9j8j)を確認し、旧版を導入せず、現行のサポート済み修正版・信頼済みローカルサーバーを利用してください。
@@ -90,6 +91,6 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 購入には人による承認、または明示的に与えられた委任と予算が必要です。
 AIからの自動購入、外部MCPレジストリ掲載は未検証・未実施です。
 
-This repository is a product index and a synthetic demonstration, not a distribution of the paid tools or a hosted MCP server. The paid product license is provided separately. The tools assist with checks; they do not guarantee safety, factual accuracy, or authorization. Individual AI clients may process or retain inputs independently. Do not provide sensitive or customer data to public examples.
+This repository contains a product index, synthetic demonstrations and an independent free CLI, not a distribution of the paid tools or a hosted MCP server. The paid product license is provided separately. The tools assist with checks; they do not guarantee safety, factual accuracy, or authorization. Individual AI clients may process or retain inputs independently. Do not provide sensitive or customer data to public examples.
 
 掲載例は架空データです。商品本体・購入者向けファイルは公開しません。価格・仕様は2026年12月24日時点であり、購入前に公式ページを確認してください。
