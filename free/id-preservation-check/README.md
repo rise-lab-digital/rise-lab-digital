@@ -102,7 +102,7 @@ English: 20 synthetic, pre-labeled local fixtures for the free checker; 5 MATCH 
 
 無料版は**既存の変換結果を1項目だけ照合**し、変換自体はしません。複数列の対応表、整数・小数・日付・真偽値等の型付き変換とレコード出力が必要なら、独立した有料製品の仕様を比較できます。
 
-- [AIデータ整形ツール（980円・買い切り）](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-02-ai%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%83%84%E3%83%BC%E3%83%AB-csv%E3%81%8B%E3%82%89%E6%8C%87%E5%AE%9A%E5%9E%8B%E3%81%AEjson%E3%81%B8%E5%A4%89%E6%8F%9B) — 現行版と対応環境・制約を購入前にご確認ください。無料版だけで足りる場合は購入不要です。
+- [AIデータ整形ツール（買い切り）](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-02-ai%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%83%84%E3%83%BC%E3%83%AB-csv%E3%81%8B%E3%82%89%E6%8C%87%E5%AE%9A%E5%9E%8B%E3%81%AEjson%E3%81%B8%E5%A4%89%E6%8F%9B) — 現行版と対応環境・制約を購入前にご確認ください。無料版だけで足りる場合は購入不要です。
 - [有料版の実行済み架空例](../../examples/data-normalize/README.md)
 
 AIが利用者になる場合でも、購入には人の承認または明示的な事前委任と予算が必要です。自動購入は未検証です。
