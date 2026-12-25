@@ -1,7 +1,7 @@
 {
   "format": "RISE LAB Digital public product index",
   "version": "1.0",
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "store_url": "https://rise-lab-digital.myshopify.com/",
   "currency": "JPY",
   "purchase": {
@@ -339,6 +339,23 @@
       ],
       "version": "0.1.0",
       "online_store_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-05-ai%E3%83%90%E3%83%83%E3%83%81%E7%B5%90%E6%9E%9C%E5%BE%A9%E5%85%83%E3%83%84%E3%83%BC%E3%83%AB-id%E3%81%A7%E7%85%A7%E5%90%88%E3%81%97%E5%85%83%E3%81%AE%E9%A0%86%E7%95%AA%E3%81%AB%E6%88%BB%E3%81%99"
+    },
+    {
+      "title": "AI集計結果照合ゲート｜CSVの内訳・件数・合計の誤りをチェック",
+      "price_jpy": 500,
+      "purpose": "独立した元CSVまたはJSONから群別件数・加算合計・総計を再計算しAIの報告JSONと照合",
+      "interfaces": [
+        "cli"
+      ],
+      "runtime": "Python 3.12 標準ライブラリ、Linux Python 3.12.16で検証",
+      "limits": [
+        "各入力最大1MiB、2000行・1000群、固定小数桁0～6",
+        "元値やIDを出力しないが件数・群位置は出る。匿名化保証なし",
+        "同じ群の相殺誤差、元データの真正性・欠落、単位・条件・正式承認は検査外",
+        "Windows/macOS実機・個別AIアプリ・実購入配信未検証。MCP/APIなし"
+      ],
+      "version": "1.0.0",
+      "online_store_url": "https://rise-lab-digital.myshopify.com/products/ai%E9%9B%86%E8%A8%88%E7%B5%90%E6%9E%9C%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-csv%E3%81%AE%E5%86%85%E8%A8%B3-%E4%BB%B6%E6%95%B0-%E5%90%88%E8%A8%88%E3%81%AE%E8%AA%A4%E3%82%8A%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF"
     }
   ],
   "examples": [
