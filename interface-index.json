@@ -129,7 +129,7 @@
     {
       "product_title": "AI JSON出力ゆらぎレポート｜AIエージェントの複数回答を比較・点検",
       "product_url": "https://rise-lab-digital.myshopify.com/products/ai-json%E5%87%BA%E5%8A%9B%E3%82%86%E3%82%89%E3%81%8E%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88-ai%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%81%AE%E8%A4%87%E6%95%B0%E5%9B%9E%E7%AD%94%E3%82%92%E6%AF%94%E8%BC%83-%E7%82%B9%E6%A4%9C",
-      "price_jpy": 500,
+      "price_jpy": 980,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定",
       "interfaces": [
@@ -182,7 +182,7 @@
     {
       "product_title": "AIエージェント承認判断・演習キット｜架空業務30問の生成・採点・比較",
       "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E6%89%BF%E8%AA%8D%E5%88%A4%E6%96%AD-%E6%BC%94%E7%BF%92%E3%82%AD%E3%83%83%E3%83%88-%E6%9E%B6%E7%A9%BA%E6%A5%AD%E5%8B%9930%E5%95%8F%E3%81%AE%E7%94%9F%E6%88%90-%E6%8E%A1%E7%82%B9-%E6%AF%94%E8%BC%83",
-      "price_jpy": 500,
+      "price_jpy": 980,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定",
       "interfaces": [
@@ -240,7 +240,7 @@
     {
       "product_title": "AI引用根拠・照合ゲート｜原文ID・版・引用位置をチェック",
       "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E5%BC%95%E7%94%A8%E6%A0%B9%E6%8B%A0-%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-%E5%8E%9F%E6%96%87id-%E7%89%88-%E5%BC%95%E7%94%A8%E4%BD%8D%E7%BD%AE%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF",
-      "price_jpy": 500,
+      "price_jpy": 980,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定、Linux 3.12検証",
       "interfaces": [
@@ -294,7 +294,7 @@
     {
       "product_title": "AI納品ZIP・成果物照合ゲート｜ファイルの不足・余分・不一致を検査",
       "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E7%B4%8D%E5%93%81zip-%E6%88%90%E6%9E%9C%E7%89%A9%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E4%B8%8D%E8%B6%B3-%E4%BD%99%E5%88%86-%E4%B8%8D%E4%B8%80%E8%87%B4%E3%82%92%E6%A4%9C%E6%9F%BB",
-      "price_jpy": 500,
+      "price_jpy": 980,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定、Linux 3.12検証",
       "interfaces": [
@@ -347,7 +347,7 @@
     {
       "product_title": "AI機密情報送信チェック｜AIへ渡す文章の要確認文字列をローカル検査",
       "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E9%80%81%E4%BF%A1%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF-ai%E3%81%B8%E6%B8%A1%E3%81%99%E6%96%87%E7%AB%A0%E3%81%AE%E8%A6%81%E7%A2%BA%E8%AA%8D%E6%96%87%E5%AD%97%E5%88%97%E3%82%92%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E6%A4%9C%E6%9F%BB",
-      "price_jpy": 500,
+      "price_jpy": 980,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定、Linux 3.12検証",
       "interfaces": [
@@ -367,7 +367,7 @@
     {
       "product_title": "MCPツール宣言変更チェッカー｜権限ヒント・入出力仕様の差分を検査",
       "product_url": "https://rise-lab-digital.myshopify.com/products/mcp%E3%83%84%E3%83%BC%E3%83%AB%E5%AE%A3%E8%A8%80%E5%A4%89%E6%9B%B4%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E6%A8%A9%E9%99%90%E3%83%92%E3%83%B3%E3%83%88-%E5%85%A5%E5%87%BA%E5%8A%9B%E4%BB%95%E6%A7%98%E3%81%AE%E5%B7%AE%E5%88%86%E3%82%92%E6%A4%9C%E6%9F%BB",
-      "price_jpy": 500,
+      "price_jpy": 980,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定、Linux 3.12検証",
       "interfaces": [
@@ -421,7 +421,7 @@
     {
       "product_title": "AI再試行履歴・重複照合レポート｜作業キー・内容の一致や変更を検査",
       "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E5%86%8D%E8%A9%A6%E8%A1%8C%E5%B1%A5%E6%AD%B4-%E9%87%8D%E8%A4%87%E7%85%A7%E5%90%88%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88-%E4%BD%9C%E6%A5%AD%E3%82%AD%E3%83%BC-%E5%86%85%E5%AE%B9%E3%81%AE%E4%B8%80%E8%87%B4%E3%82%84%E5%A4%89%E6%9B%B4%E3%82%92%E6%A4%9C%E6%9F%BB",
-      "price_jpy": 500,
+      "price_jpy": 980,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定、Linux Python3.12で確認、ネット接続・認証情報不要",
       "interfaces": [
@@ -473,7 +473,7 @@
     {
       "product_title": "AIページ取得履歴チェッカー｜カーソル連鎖・重複・基準ID照合",
       "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E3%83%9A%E3%83%BC%E3%82%B8%E5%8F%96%E5%BE%97%E5%B1%A5%E6%AD%B4%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E3%82%AB%E3%83%BC%E3%82%BD%E3%83%AB%E9%80%A3%E9%8E%96-%E9%87%8D%E8%A4%87-%E5%9F%BA%E6%BA%96id%E7%85%A7%E5%90%88",
-      "price_jpy": 500,
+      "price_jpy": 980,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10+想定、Linux Python 3.12実測",
       "interfaces": [
@@ -527,7 +527,7 @@
     {
       "product_title": "AI外部送信ポリシー照合チェッカー｜宛先・操作・JSON許可項目の点検",
       "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E5%A4%96%E9%83%A8%E9%80%81%E4%BF%A1%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E7%85%A7%E5%90%88%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E5%AE%9B%E5%85%88-%E6%93%8D%E4%BD%9C-json%E8%A8%B1%E5%8F%AF%E9%A0%85%E7%9B%AE%E3%81%AE%E7%82%B9%E6%A4%9C",
-      "price_jpy": 500,
+      "price_jpy": 980,
       "delivery": "local downloadable ZIP",
       "runtime": "Python standard library; Python >=3.10 assumed; Linux 3.12.16 tested",
       "interfaces": [
@@ -589,7 +589,7 @@
     {
       "product_title": "AI JSON参照整合性チェッカー｜複数配列の一意キー・参照先・件数制約を点検",
       "product_url": "https://rise-lab-digital.myshopify.com/products/ai-json%E5%8F%82%E7%85%A7%E6%95%B4%E5%90%88%E6%80%A7%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E8%A4%87%E6%95%B0%E9%85%8D%E5%88%97%E3%81%AE%E4%B8%80%E6%84%8F%E3%82%AD%E3%83%BC-%E5%8F%82%E7%85%A7%E5%85%88-%E4%BB%B6%E6%95%B0%E5%88%B6%E7%B4%84%E3%82%92%E7%82%B9%E6%A4%9C",
-      "price_jpy": 500,
+      "price_jpy": 980,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定、Linux Python 3.12.16とMCP SDK 1.29.0で検証",
       "interfaces": [
@@ -665,7 +665,7 @@
     {
       "product_title": "AIワークフロー完了照合チェッカー｜必須工程・依存順序・最終記録を点検",
       "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC%E5%AE%8C%E4%BA%86%E7%85%A7%E5%90%88%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E5%BF%85%E9%A0%88%E5%B7%A5%E7%A8%8B-%E4%BE%9D%E5%AD%98%E9%A0%86%E5%BA%8F-%E6%9C%80%E7%B5%82%E8%A8%98%E9%8C%B2%E3%82%92%E7%82%B9%E6%A4%9C",
-      "price_jpy": 500,
+      "price_jpy": 980,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定、Linux Python 3.12.16・MCP SDK 1.29.0で検証",
       "interfaces": [
@@ -731,7 +731,7 @@
     {
       "product_title": "【チャッピーがほしい 01】AI作業引き継ぎツール｜中断した仕事のチェックポイント・再開候補整理",
       "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-01-ai%E4%BD%9C%E6%A5%AD%E5%BC%95%E3%81%8D%E7%B6%99%E3%81%8E%E3%83%84%E3%83%BC%E3%83%AB-%E4%B8%AD%E6%96%AD%E3%81%97%E3%81%9F%E4%BB%95%E4%BA%8B%E3%81%AE%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88-%E5%86%8D%E9%96%8B%E5%80%99%E8%A3%9C%E6%95%B4%E7%90%86",
-      "price_jpy": 980,
+      "price_jpy": 1480,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定、Linux Python 3.12.16・MCP SDK 1.29.0で検証",
       "interfaces": [
@@ -811,7 +811,7 @@
     {
       "product_title": "【チャッピーがほしい 02】AIデータ整形ツール｜CSVから指定型のJSONへ変換",
       "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-02-ai%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%83%84%E3%83%BC%E3%83%AB-csv%E3%81%8B%E3%82%89%E6%8C%87%E5%AE%9A%E5%9E%8B%E3%81%AEjson%E3%81%B8%E5%A4%89%E6%8F%9B",
-      "price_jpy": 980,
+      "price_jpy": 1480,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定、Linux Python 3.12・MCP SDK 1.29.0で検証",
       "interfaces": [
@@ -884,7 +884,7 @@
     {
       "product_title": "【チャッピーがほしい 03】AI資料検索・根拠ナビ｜現行版と旧版を分けて該当行を検索",
       "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-03-ai%E8%B3%87%E6%96%99%E6%A4%9C%E7%B4%A2-%E6%A0%B9%E6%8B%A0%E3%83%8A%E3%83%93-%E7%8F%BE%E8%A1%8C%E7%89%88%E3%81%A8%E6%97%A7%E7%89%88%E3%82%92%E5%88%86%E3%81%91%E3%81%A6%E8%A9%B2%E5%BD%93%E8%A1%8C%E3%82%92%E6%A4%9C%E7%B4%A2",
-      "price_jpy": 980,
+      "price_jpy": 1480,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定、Linux Python 3.12・MCP SDK 1.29.0で検証",
       "interfaces": [
@@ -956,7 +956,7 @@
     {
       "product_title": "【チャッピーがほしい 04】AIバッチ分割プランナー｜JSONを件数・サイズ上限に合わせて分割",
       "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-04-ai%E3%83%90%E3%83%83%E3%83%81%E5%88%86%E5%89%B2%E3%83%97%E3%83%A9%E3%83%B3%E3%83%8A%E3%83%BC-json%E3%82%92%E4%BB%B6%E6%95%B0-%E3%82%B5%E3%82%A4%E3%82%BA%E4%B8%8A%E9%99%90%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A6%E5%88%86%E5%89%B2",
-      "price_jpy": 980,
+      "price_jpy": 1480,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定、Linux Python 3.12・MCP SDK 1.29.0で検証",
       "interfaces": [
@@ -1024,7 +1024,7 @@
     {
       "product_title": "【チャッピーがほしい 05】AIバッチ結果復元ツール｜IDで照合し元の順番に戻す",
       "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-05-ai%E3%83%90%E3%83%83%E3%83%81%E7%B5%90%E6%9E%9C%E5%BE%A9%E5%85%83%E3%83%84%E3%83%BC%E3%83%AB-id%E3%81%A7%E7%85%A7%E5%90%88%E3%81%97%E5%85%83%E3%81%AE%E9%A0%86%E7%95%AA%E3%81%AB%E6%88%BB%E3%81%99",
-      "price_jpy": 980,
+      "price_jpy": 1480,
       "delivery": "local downloadable ZIP",
       "runtime": "Python 3.10以上想定、Linux Python 3.12・MCP SDK 1.29.0で検証",
       "interfaces": [
@@ -1098,5 +1098,8 @@
       }
     }
   ],
-  "license_note": "購入物のLICENSEと公式商品説明を確認。公開メタデータは有料製品本体や再配布の許可ではありません。"
+  "license_note": "購入物のLICENSEと公式商品説明を確認。公開メタデータは有料製品本体や再配布の許可ではありません。",
+  "price_snapshot_as_of": "2026-12-26T02:06:00+09:00",
+  "price_note_ja": "price_jpyは確認時点の参考価格であり、購入前は公式商品ページの価格を正本として確認してください。仕様の取得日as_ofとは区別します。",
+  "price_note_en": "price_jpy is a compatibility snapshot, not the authoritative purchase price. Confirm on the linked official product page; price_snapshot_as_of is separate from the interface observation date."
 }
