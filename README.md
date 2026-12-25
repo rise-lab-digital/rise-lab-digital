@@ -71,6 +71,7 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 ## AIバッチ処理の中断・再開・結果確認 / Batch workflow guide
 
 - [型付き入力・分割・引き継ぎ・結果復元の使い分け](guides/batch-workflow.md)：個別の実行例と、どの工程にどのツールが必要かを確認できます。
+- [HTTP 200とデータ検査の合格は別](guides/agent-validation-status.md)：CSV→JSONの架空例で、AIが通信成功と業務データ検査を区別する手順。
 
 ## 納品ZIPの無料実行例 / ZIP delivery verification
 
