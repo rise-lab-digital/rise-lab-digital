@@ -12,6 +12,18 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 - [外部送信ポリシー照合の架空デモ](examples/outbound/README.md)
 - [APIページ取得履歴の架空デモ](examples/pagination/README.md)
 
+## 初めて試す3つの作業 / Start with three real tasks
+
+すべての商品を導入する必要はありません。必要な作業だけを無料の例で評価してください。以下は用途別の入口で、人気・販売実績による順位ではありません。
+
+| AIの作業 | 無料で評価する | 繰り返し使う場合の選択肢 |
+| --- | --- | --- |
+| CSV→JSON変換で商品IDの先頭ゼロ・型を維持 | [実行できる無料IDチェック](free/id-preservation-check/README.md)・[変換の出力例](examples/data-normalize/README.md) | [AIデータ整形ツール](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-02-ai%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%83%84%E3%83%BC%E3%83%AB-csv%E3%81%8B%E3%82%89%E6%8C%87%E5%AE%9A%E5%9E%8B%E3%81%AEjson%E3%81%B8%E5%A4%89%E6%8F%9B)（980円）。列・型・小数を指定して変換し、異常時は保留。ID照合だけなら無料版で十分。 |
+| AIが作った集計報告の内訳を点検 | [総計が合っても群別合計が異なる例・無料の検算法](examples/aggregate-reconciliation/README.md) | [AI集計結果照合ゲート](https://rise-lab-digital.myshopify.com/products/ai%E9%9B%86%E8%A8%88%E7%B5%90%E6%9E%9C%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-csv%E3%81%AE%E5%86%85%E8%A8%B3-%E4%BB%B6%E6%95%B0-%E5%90%88%E8%A8%88%E3%81%AE%E8%AA%A4%E3%82%8A%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF)（500円）。事前指定した群・件数・固定小数合計の照合。単純な集計なら標準ライブラリの再計算でも対応可能。 |
+| 中断したAI作業を引き継ぐ | [成果物が同サイズで変更されたときの実行結果](examples/handoff/README.md) | [AI作業引き継ぎツール](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-01-ai%E4%BD%9C%E6%A5%AD%E5%BC%95%E3%81%8D%E7%B6%99%E3%81%8E%E3%83%84%E3%83%BC%E3%83%AB-%E4%B8%AD%E6%96%AD%E3%81%97%E3%81%9F%E4%BB%95%E4%BA%8B%E3%81%AE%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88-%E5%86%8D%E9%96%8B%E5%80%99%E8%A3%9C%E6%95%B4%E7%90%86)（980円）。明示したファイルと状態の照合・依存待ちや承認確認の分離。短い作業なら手動の記録で十分な場合もあります。 |
+
+いずれも買い切り・ローカル利用の製品です。クラウド即時呼出・個別AIアプリ互換・自動購入・本番実務の時短は未確認です。目的に合うか、対応環境、入出力・制約を確認してください。AIがツールを使用することと購入権限は別です。購入は人・法人が承認するか、明示的に事前委任された予算・権限内でのみ判断します。
+
 ## 作業別の選び方 / Find tools by task
 
 - **文章の数字・日付／引用箇所の確認** (Evidence & citation verification)：[根拠チェッカー](https://rise-lab-digital.myshopify.com/products/ai%E6%A0%B9%E6%8B%A0%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E8%AD%B0%E4%BA%8B%E9%8C%B2-%E5%A0%B1%E5%91%8A%E6%9B%B8%E3%81%AE%E6%95%B0%E5%AD%97-%E6%97%A5%E4%BB%98%E3%82%92%E5%85%83%E8%B3%87%E6%96%99%E3%81%A8%E7%85%A7%E5%90%88) / [引用根拠ゲート](https://rise-lab-digital.myshopify.com/products/ai%E5%BC%95%E7%94%A8%E6%A0%B9%E6%8B%A0-%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-%E5%8E%9F%E6%96%87id-%E7%89%88-%E5%BC%95%E7%94%A8%E4%BD%8D%E7%BD%AE%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF)
