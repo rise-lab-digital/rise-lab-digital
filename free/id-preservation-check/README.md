@@ -48,6 +48,38 @@ CSVはヘッダーありUTF-8（BOM可）、JSONはオブジェクトの単一�
 - [機械可読仕様](tool.json) / [出力JSON Schema](output.schema.json)
 - テスト: `python3 -m unittest -v`（29件実測合格）。利用者の環境でも再実行できます。
 
+## AIエージェントから呼び出す（Python標準ライブラリのみ）
+
+非0の終了コード1は検査上のREVIEWであり、CLIの失敗とは区別します。実行前にスクリプトと入力経路を確認し、任意の外部コマンドや未承認ファイルを渡さないでください。以下は架空デモ用の最小ラッパーで、5秒で打ち切り、終了コードとJSON判定の整合を確認します。全JSON Schema検証の代わりではありません。結果を正式承認に変えたり、自動で外部送信したりしません。
+
+```python
+import json
+import subprocess
+import sys
+
+# Trusted, reviewed script and fictional fixtures; run from its own directory.
+def run_check(args):
+    cmd = [sys.executable, "check_ids.py", *args]
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True,
+                           encoding="utf-8", timeout=5, check=False)
+        output = json.loads(p.stdout)
+        expected = {0: "MATCH", 1: "REVIEW", 2: "INVALID_INPUT"}
+        if (not isinstance(output, dict)
+            or expected.get(p.returncode) != output.get("status")
+            or output.get("status") not in expected.values()
+            or output.get("approval_granted") is not False):
+            return "UNVERIFIED"
+        return output["status"]
+    except (OSError, UnicodeError, subprocess.TimeoutExpired, ValueError):
+        return "UNVERIFIED"
+
+print(run_check(["--demo", "match"]))   # MATCH
+print(run_check(["--demo", "review"]))  # REVIEW
+```
+
+Linux Python 3.12.16・公開コードと同じGit blobで実測：正常MATCH、異常REVIEW、引数不足INVALID_INPUT、無効なデモ指定UNVERIFIED。エラー時は自動再試行や操作をせず確認へ進めます。上記ラッパー自体は他OS・個別AIクライアント未検証です。`MATCH` は承認ではなく、指定IDのみの照合結果です。
+
 ## 利用条件
 
 この独立した無料CLIは個人・業務で無償実行・評価できます。販売用商品のコード・配信ファイル・ライセンスは含みません。本サンプルの権利はRISE LAB Digitalに留保され、再販売・再配布・改変配布の追加許諾を付与するものではありません（GitHubの利用規約に基づく利用を妨げません）。現場のデータ管理・承認は利用者が行ってください。
