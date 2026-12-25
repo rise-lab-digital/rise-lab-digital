@@ -1,0 +1,39 @@
+name: Cross-platform public sample tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'free/id-preservation-check/**'
+      - '.github/workflows/cross-platform.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rise-public-sample-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  public_sample:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Environment
+        run: python -c "import platform,sys; print(platform.platform()); print(sys.version)"
+      - name: Regression tests
+        working-directory: free/id-preservation-check
+        run: python -m unittest -v
+      - name: Fixture evaluation
+        working-directory: free/id-preservation-check
+        run: python run_evaluation.py
