@@ -21,6 +21,17 @@ python3 check_ids.py --demo review
 {"version":"1.0.0","status":"REVIEW","csv_rows":2,"json_rows":2,"issues":[{"code":"JSON_ID_NOT_STRING","side":"json","row":1},{"code":"ID_CHANGED_OR_REORDERED","side":"both","row":2}],"approval_granted":false}
 ```
 
+## ファイル指定をそのまま試す（架空3行）
+
+内蔵デモではなく、同じ[入力CSV](examples/ids.csv)から変換した[正常JSON](examples/converted_match.json)と[数値化・順序変更の負例JSON](examples/converted_review.json)を使い、AIが実際にファイルを渡す手順を試せます。`check_ids.py`と`examples/`を同じフォルダに取得してから実行してください。
+
+```sh
+python3 check_ids.py --csv examples/ids.csv --json examples/converted_match.json --csv-column item_id --json-field id
+python3 check_ids.py --csv examples/ids.csv --json examples/converted_review.json --csv-column item_id --json-field id
+```
+
+Linux Python 3.12で正常例はMATCH・終了コード0、負例はREVIEW・終了コード1（1行目ID数値化、2・3行目のID不一致または順序変更）。両出力は公開のJSON Schemaに適合しました。数量列は検査対象外、結果は承認ではありません。ファイルは架空データです。
+
 ## 自分のファイルを照合する
 
 ```sh
