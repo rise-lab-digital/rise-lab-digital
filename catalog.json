@@ -1,7 +1,7 @@
 {
   "format": "RISE LAB Digital public product index",
   "version": "1.0",
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-26",
   "store_url": "https://rise-lab-digital.myshopify.com/",
   "currency": "JPY",
   "purchase": {
@@ -238,7 +238,7 @@
         "cli",
         "mcp-stdio"
       ],
-      "runtime": "Python 3.10以上想定、Linux Python 3.12.16・MCP SDK 1.29.0で検証",
+      "runtime": "Python 3.10以上想定。2026-12-26、配信登録名・サイズ一致の保管版ZIPで Windows Server 2025 / macOS 26.7.3 arm64 / Ubuntu 26.04 のPython 3.12回帰55件が各合格（CLI・ロジック）。過去のLinux MCP SDK 1.29.0実stdio試験は別記録、脆弱な旧版の使用は推奨しない。物理端末・GUI・個別AIアプリ・実購入配信と受領ZIP SHA-256は未検証。",
       "limits": [
         "各JSON入力700000バイト、最大150作業・200成果物、CLI明示ファイル64MiB/点",
         "独立管理した基準SHA256と最新成果物マニフェストが必要。入力文はデータとして扱う",
