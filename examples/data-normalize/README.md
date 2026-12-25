@@ -74,6 +74,6 @@ Python 3.12 / Linuxで実行：両行が文字列IDなら `MATCH` / 終了コー
 **確認の順序:** 元表を独立保存→列対応を先に確定→型・IDを照合→必要に応じ案件別集計を再計算→明細の正しさも別に照合。案件別集計はPython標準の `Decimal` やSQLでも可能です。[対象IDごとの値照合の架空例](../../guides/number-attribution.md)も参照してください。整形ツール・無料ID検査は用途の正しさ、明細金額や合計、実行・購入の承認を検証する機能ではありません。実務の短縮時間や独立したAI/人間の評価は未測定です。
 
 
-[公式商品ページ（980円・買い切り）](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-02-ai%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%83%84%E3%83%BC%E3%83%AB-csv%E3%81%8B%E3%82%89%E6%8C%87%E5%AE%9A%E5%9E%8B%E3%81%AEjson%E3%81%B8%E5%A4%89%E6%8F%9B)
+[公式商品ページ（買い切り）](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-02-ai%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%83%84%E3%83%BC%E3%83%AB-csv%E3%81%8B%E3%82%89%E6%8C%87%E5%AE%9A%E5%9E%8B%E3%81%AEjson%E3%81%B8%E5%A4%89%E6%8F%9B)
 
 English: synthetic examples of typed CSV-to-JSON conversion, preserving string IDs and decimal strings. Invalid rows withhold all record output. No paid executable or hosted MCP service in this repository.
