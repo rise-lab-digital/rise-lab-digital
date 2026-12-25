@@ -80,6 +80,20 @@ print(run_check(["--demo", "review"]))  # REVIEW
 
 Linux Python 3.12.16・公開コードと同じGit blobで実測：正常MATCH、異常REVIEW、引数不足INVALID_INPUT、無効なデモ指定UNVERIFIED。エラー時は自動再試行や操作をせず確認へ進めます。上記ラッパー自体は他OS・個別AIクライアント未検証です。`MATCH` は承認ではなく、指定IDのみの照合結果です。
 
+## 20件の架空ケースで再現評価する / Reproducible fixture evaluation
+
+[ケースJSONL](cases.jsonl) と [評価スクリプト](run_evaluation.py) を同じフォルダに保存し、内容を確認して次を実行します。
+
+```sh
+python3 run_evaluation.py
+```
+
+公開CLI v1.0.0 に対して、先頭ゼロ、数値へのキャスト、順序、重複、欠落、空値、大文字小文字、前後空白・全角半角などを含む20件を、個別の一時ファイルで実行します。Linux Python 3.12で期待結果（MATCH 5件、REVIEW 15件）、指摘コードの集合、終了コードが20/20件一致。評価コマンドは全件一致で0、不一致で1、フィクスチャ不正で2を返します。期待結果を1件変更する負例では終了1・不一致1件を確認済み。別途20件とも公開の出力JSON Schemaに適合することを検証しました。
+
+JSONLの `id`, `csv_text`, `candidate_json`, `csv_column`, `json_field`, `expected_status`, `expected_issue_codes` を参照できるため、AIも自分の変換結果を点検する前に、固定の期待値と検査の振る舞いを評価できます。検査用のデータは架空で、既存の無料サンプル利用条件と同じです。有料版のコードや実データは含みません。独立したAI・人間による評価ではなく、他の項目や変換全体の正しさは保証しません。外部送信・購入・承認を行いません。
+
+English: 20 synthetic, pre-labeled local fixtures for the free checker; 5 MATCH and 15 REVIEW, all expected states, issue-code sets and exit codes matched on Linux Python 3.12. Not an independent benchmark, approval or general correctness guarantee.
+
 ## 利用条件
 
 この独立した無料CLIは個人・業務で無償実行・評価できます。販売用商品のコード・配信ファイル・ライセンスは含みません。本サンプルの権利はRISE LAB Digitalに留保され、再販売・再配布・改変配布の追加許諾を付与するものではありません（GitHubの利用規約に基づく利用を妨げません）。現場のデータ管理・承認は利用者が行ってください。
