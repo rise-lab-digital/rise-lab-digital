@@ -32,6 +32,8 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 
 - **順不同のバッチ結果を期待ID順に復元** (Batch result reconciliation and ordering)：[AIバッチ結果復元ツール](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-05-ai%E3%83%90%E3%83%83%E3%83%81%E7%B5%90%E6%9E%9C%E5%BE%A9%E5%85%83%E3%83%84%E3%83%BC%E3%83%AB-id%E3%81%A7%E7%85%A7%E5%90%88%E3%81%97%E5%85%83%E3%81%AE%E9%A0%86%E7%95%AA%E3%81%AB%E6%88%BB%E3%81%99)
 
+- **AIが集計した群別件数・内訳・合計を再点検** (Grouped aggregate reconciliation)：[架空の正常・入替例と無料の独立検算](examples/aggregate-reconciliation/README.md) — 総計一致でも群の合計が異なる条件を販売版CLIで再現。
+
 ## Products / 製品一覧
 
 - [AI根拠チェッカー｜議事録・報告書の数字・日付を元資料と照合](https://rise-lab-digital.myshopify.com/products/ai%E6%A0%B9%E6%8B%A0%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E8%AD%B0%E4%BA%8B%E9%8C%B2-%E5%A0%B1%E5%91%8A%E6%9B%B8%E3%81%AE%E6%95%B0%E5%AD%97-%E6%97%A5%E4%BB%98%E3%82%92%E5%85%83%E8%B3%87%E6%96%99%E3%81%A8%E7%85%A7%E5%90%88) — 980円：AI文章に現れる数字・日付・単位を元テキストと照合
