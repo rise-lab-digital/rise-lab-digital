@@ -149,6 +149,6 @@ JSONレコードを、件数・指定のUTF-8配列バイト数・任意の推�
 
 バイト数は本ツールの正規化JSON配列表現のみ。APIラッパー・変換後のサイズ・実トークン数や料金・外部送信は計測/実行しません。推定値は利用者が指定する必要があります。権限や予算を付与するツールではありません。Python CLI・local stdio MCP。Linux Python 3.12 / MCP SDK 1.29.0を検証、他OS・AIアプリ・API接続は未確認。
 
-[商品詳細（980円・買い切り）](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-04-ai%E3%83%90%E3%83%83%E3%83%81%E5%88%86%E5%89%B2%E3%83%97%E3%83%A9%E3%83%B3%E3%83%8A%E3%83%BC-json%E3%82%92%E4%BB%B6%E6%95%B0-%E3%82%B5%E3%82%A4%E3%82%BA%E4%B8%8A%E9%99%90%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A6%E5%88%86%E5%89%B2)
+[商品詳細（買い切り）](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-04-ai%E3%83%90%E3%83%83%E3%83%81%E5%88%86%E5%89%B2%E3%83%97%E3%83%A9%E3%83%B3%E3%83%8A%E3%83%BC-json%E3%82%92%E4%BB%B6%E6%95%B0-%E3%82%B5%E3%82%A4%E3%82%BA%E4%B8%8A%E9%99%90%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A6%E5%88%86%E5%89%B2)
 
 English: synthetic input and actual local output, contiguous atomic groups, array byte/count limits and user-estimated token reserve; no executable, hosted MCP, authorization or actual token counting.
