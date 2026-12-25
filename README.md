@@ -6,7 +6,7 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 - 公式ショップ: https://rise-lab-digital.myshopify.com/
 - [機械可読の商品一覧 (JSON)](catalog.json)
 - **無料で実行できるCLI**：[CSV→JSON ID保持チェック](free/id-preservation-check/README.md) / [AI用の入出力仕様](free/id-preservation-check/tool.json) — 先頭ゼロ・ID型・順序・件数の1列照合。独立した無料ツール、追加API契約不要。
-- [実取得したローカルツール名・入力項目・起動ファイル一覧 (JSON)](interface-index.json) — 17商品18 MCPツール（ローカルstdioの初期化・一覧を確認）、1商品はCLIのみ。公開APIや個別AIアプリ互換の保証ではありません。
+- [実取得したローカルツール名・入力項目・起動ファイル一覧 (JSON)](interface-index.json) — 17商品18 MCPツール（ローカルstdioの初期化・一覧を確認）、2商品はCLIのみ。公開APIや個別AIアプリ互換の保証ではありません。
 
 過去の製品試験記録に登場する Python MCP SDK 1.29.0 はクライアント側の既知問題の対象です。[公式注意事項](https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-rwrf-2pqf-9j8j)を確認し、旧版を導入せず、現行のサポート済み修正版・信頼済みローカルサーバーを利用してください。
 - [外部送信ポリシー照合の架空デモ](examples/outbound/README.md)
@@ -60,6 +60,8 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 
 - [【チャッピーがほしい 05】AIバッチ結果復元ツール｜IDで照合し元の順番に戻す](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-05-ai%E3%83%90%E3%83%83%E3%83%81%E7%B5%90%E6%9E%9C%E5%BE%A9%E5%85%83%E3%83%84%E3%83%BC%E3%83%AB-id%E3%81%A7%E7%85%A7%E5%90%88%E3%81%97%E5%85%83%E3%81%AE%E9%A0%86%E7%95%AA%E3%81%AB%E6%88%BB%E3%81%99) — 980円：順不同のバッチ処理結果を事前指定の期待ID順に復元し、欠落・重複・失敗時は全件出力を保留
 
+- [AI集計結果照合ゲート｜CSVの内訳・件数・合計の誤りをチェック](https://rise-lab-digital.myshopify.com/products/ai%E9%9B%86%E8%A8%88%E7%B5%90%E6%9E%9C%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-csv%E3%81%AE%E5%86%85%E8%A8%B3-%E4%BB%B6%E6%95%B0-%E5%90%88%E8%A8%88%E3%81%AE%E8%AA%A4%E3%82%8A%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF) — 500円：独立元CSV/JSONとAI報告JSONを群別件数・固定小数合計・総計で照合するローカルCLI。MCP/APIなし。元の真正性・同群の相殺などは確認しません。
+
 ## AI報告書の数字と対象の取り違え / Number attribution
 
 - [数字が全部一致しても、品目・価格・期限の対応が違う場合](guides/number-attribution.md)：独立した項目IDを用いた架空例とPython標準ライブラリの再現手順。現行販売機能とは区別します。
@@ -97,4 +99,4 @@ AIからの自動購入、外部MCPレジストリ掲載は未検証・未実施
 
 This repository contains a product index, synthetic demonstrations and an independent free CLI, not a distribution of the paid tools or a hosted MCP server. The paid product license is provided separately. The tools assist with checks; they do not guarantee safety, factual accuracy, or authorization. Individual AI clients may process or retain inputs independently. Do not provide sensitive or customer data to public examples.
 
-掲載例は架空データです。商品本体・購入者向けファイルは公開しません。価格・仕様は2026年12月24日時点であり、購入前に公式ページを確認してください。
+掲載例は架空データです。商品本体・購入者向けファイルは公開しません。価格・仕様は2026年12月25日時点であり、購入前に公式ページを確認してください。
