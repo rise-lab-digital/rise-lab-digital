@@ -1106,6 +1106,40 @@
         "test_summary": "33件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
         "optional_unrun": []
+      },
+      "agent_evaluation": {
+        "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/batch-restore/README.md",
+        "free_example_kind": "架空の入力とCLIの実行結果。実行本体・販売コードなし。",
+        "inputs": [
+          "独立保存したrun_idと順序付きexpected_ids",
+          "到着順のbatches（固有batch_id・run_id・各itemのid/status/value）",
+          "任意のinclude_payload（既定false）"
+        ],
+        "output": {
+          "format": "JSON",
+          "status_exit_codes": {
+            "READY": 0,
+            "HOLD": 1,
+            "INVALID": 2
+          },
+          "authorization": "NOT_AUTHORIZED"
+        },
+        "evaluation_case": "2026-12-27保管版Linux CLIの架空6条件：順不同C,A,BをA,B,Cへ復元しREADY、欠落・重複・異run・失敗の4条件はHOLDで全値出力を保留。Python標準の辞書による簡易独立検算でも6条件の状態・復元値が一致したため、それで要件を満たせるなら購入不要。期待IDとrunが正しくても値だけ999に改変した負例は双方READYとなる。内容の正確さ・実API・自動再試行を保証しない。",
+        "permissions": {
+          "local_read_only_check": true,
+          "network_required": false,
+          "hosted_mcp": false,
+          "purchase_execution": false
+        },
+        "license_summary": "購入者本人または同一法人の内部業務における明示許可済み利用者・AI向け。再配布・転売不可。正式条件は同梱利用条件と購入時の商品ページを確認。",
+        "purchase_requires": "公式商品ページで最新価格・配信内容・利用条件を確認し、人間または明示された委任権限・予算の範囲で判断。READYは購入・送信・実行承認ではない。",
+        "not_verified": [
+          "購入後の実配信",
+          "独立AIによる取得・購入",
+          "現行安全版第三者MCPクライアント",
+          "実API応答・内容の正しさ",
+          "実運用の需要"
+        ]
       }
     },
     {
