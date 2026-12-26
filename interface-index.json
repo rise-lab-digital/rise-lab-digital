@@ -3,8 +3,8 @@
   "version": "1.0",
   "as_of": "2026-12-26",
   "catalog": "catalog.json",
-  "scope_ja": "公開商品の同名・同サイズのLibrary販売候補ZIPを参照。17商品のローカル独自stdioクライアントでinitializeとtools/listを取得。CLIのみの2商品には起動ファイルと同梱Schemaを記載。購入後の実配信ハッシュ、個別AIアプリ、他OS、新版SDK、MCP公式登録、直接AI購入は未確認。",
-  "scope_en": "Metadata observed from matching filename/size local archive copies, not a confirmed buyer download. Raw local stdio initialize and tools/list for 17 products; CLI metadata for 2 products. Not a hosted API, official registry listing or client compatibility certification.",
+  "scope_ja": "公開19単品の配信登録名・サイズ一致の保管版ZIPを参照。17単品のローカル独自stdioクライアントでinitializeとtools/listを取得（18ツール）、2単品はCLIのみ。4点セットは既存4単品の収録で新規サーバーなし。2026-12-26の3OSクラウド同梱試験結果を各verificationに記載。購入後の実配信ハッシュ、物理端末・GUI・個別AIアプリ、安全新版SDKでの統合、MCP公式登録、直接AI購入は未確認。",
+  "scope_en": "Metadata observed from matching filename/size local archive copies, not a confirmed buyer download. Raw local stdio initialize and tools/list for 17 standalone products (18 tools); CLI metadata for 2 standalone products. The additional bundle contains four existing tools and has no separate unified MCP server. Cloud CI results dated 2026-12-26 are recorded separately for each product. No hosted API, official registry listing, physical-device/GUI or client compatibility certification, or verified agent purchase.",
   "authorization_ja": "AIの利用と購入権限は別。購入は人間の承認、または明示的に事前委任された予算内のみ。操作・送信・承認を自動許可しない。",
   "authorization_en": "Tool use does not confer purchase or action authority. Human approval or explicit prior delegation within budget required.",
   "schema_note_ja": "signatureは最上位項目名と必須項目だけ。完全なSchemaは購入物または許可済みローカルサーバーのtools/listで確認。出力Schemaが宣言されない製品もある。",
@@ -57,6 +57,27 @@
         "command": "node",
         "entry_path_in_zip": "check.mjs",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "20回帰チェック＋Node.jsのstdio MCP同梱試験",
+        "runtime": "Node.js 24.24.0",
+        "optional_unrun": []
       }
     },
     {
@@ -124,6 +145,27 @@
         "command": "python",
         "entry_path_in_zip": "gate.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "28件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -177,6 +219,27 @@
         "command": "python",
         "entry_path_in_zip": "check.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "46件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -235,6 +298,27 @@
         "command": "python",
         "entry_path_in_zip": "lab.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "48件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -289,6 +373,27 @@
         "command": "python",
         "entry_path_in_zip": "citation_gate.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "39件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -342,6 +447,27 @@
         "command": "python",
         "entry_path_in_zip": "bundle_gate.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "44件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -362,6 +488,27 @@
         "command": "python",
         "entry_path_in_zip": "rise_ai_pre_send_check/gate.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "24件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -416,6 +563,27 @@
         "command": "python",
         "entry_path_in_zip": "rise_mcp_tool_drift/gate.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "25件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -468,6 +636,27 @@
         "command": "python",
         "entry_path_in_zip": "rise_retry_history_check/gate.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "33件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -522,6 +711,27 @@
         "command": "python",
         "entry_path_in_zip": "rise_pagination_trace_check/gate.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "53件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -584,6 +794,29 @@
         "command": "python",
         "entry_path_in_zip": "rise_outbound_policy_check/gate.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "59件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": [
+          "任意SDK統合試験1スクリプト（標準同梱試験は合格）"
+        ]
       }
     },
     {
@@ -660,6 +893,29 @@
         "command": "python",
         "entry_path_in_zip": "gate.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "48件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": [
+          "任意SDK統合試験1スクリプト（標準同梱試験は合格）"
+        ]
       }
     },
     {
@@ -726,6 +982,27 @@
         "command": "python",
         "entry_path_in_zip": "check_workflow.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "49件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -806,6 +1083,27 @@
         "command": "python",
         "entry_path_in_zip": "handoff.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "55件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -879,6 +1177,27 @@
         "command": "python",
         "entry_path_in_zip": "normalize.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "21件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -951,6 +1270,27 @@
         "command": "python",
         "entry_path_in_zip": "navigator.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "27件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -1019,6 +1359,27 @@
         "command": "python",
         "entry_path_in_zip": "planner.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "34件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -1074,6 +1435,27 @@
         "command": "python",
         "entry_path_in_zip": "restore.py",
         "usage_note": "See product README for arguments and exit codes; CLI paths checked, not rerun in this metadata audit."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "33件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
       }
     },
     {
@@ -1095,6 +1477,94 @@
         "command": "python3",
         "entry_path_in_zip": "aggregate_check.py",
         "usage_note": "--input JSON or --source-csv CSV --report-json JSON --id-column --group-column --amount-column; EXIT 0 MATCH, 1 REVIEW, 2 INVALID_INPUT. See tool.json and README; no network or approval."
+      },
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "31件の同梱自動試験（各OS）",
+        "runtime": "Python 3.12",
+        "optional_unrun": []
+      }
+    },
+    {
+      "product_title": "AI出力後チェック4点セット｜議事録・CSV変更・引用・納品ZIP照合",
+      "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E5%87%BA%E5%8A%9B%E5%BE%8C%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF4%E7%82%B9%E3%82%BB%E3%83%83%E3%83%88-%E8%AD%B0%E4%BA%8B%E9%8C%B2-csv%E5%A4%89%E6%9B%B4-%E5%BC%95%E7%94%A8-%E7%B4%8D%E5%93%81zip%E7%85%A7%E5%90%88",
+      "price_jpy": 2980,
+      "kind": "bundle_of_existing_tools",
+      "delivery": "local downloadable ZIP of four existing tools",
+      "runtime": "根拠チェッカーはPCブラウザまたはNode.js 18以上、他3点はPython 3.10以上想定。各ツールのREADMEとLICENSEに従う。",
+      "interfaces": [
+        "component-interfaces"
+      ],
+      "components": [
+        {
+          "product_title": "AI根拠チェッカー｜議事録・報告書の数字・日付を元資料と照合",
+          "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E6%A0%B9%E6%8B%A0%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E8%AD%B0%E4%BA%8B%E9%8C%B2-%E5%A0%B1%E5%91%8A%E6%9B%B8%E3%81%AE%E6%95%B0%E5%AD%97-%E6%97%A5%E4%BB%98%E3%82%92%E5%85%83%E8%B3%87%E6%96%99%E3%81%A8%E7%85%A7%E5%90%88",
+          "interface_ref": {
+            "index": "interface-index.json",
+            "product_title": "AI根拠チェッカー｜議事録・報告書の数字・日付を元資料と照合"
+          }
+        },
+        {
+          "product_title": "AI CSV変更ゲート｜AIが修正したCSVの許可外変更をチェック",
+          "product_url": "https://rise-lab-digital.myshopify.com/products/ai-csv%E5%A4%89%E6%9B%B4%E3%82%B2%E3%83%BC%E3%83%88-ai%E3%81%8C%E4%BF%AE%E6%AD%A3%E3%81%97%E3%81%9Fcsv%E3%81%AE%E8%A8%B1%E5%8F%AF%E5%A4%96%E5%A4%89%E6%9B%B4%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF",
+          "interface_ref": {
+            "index": "interface-index.json",
+            "product_title": "AI CSV変更ゲート｜AIが修正したCSVの許可外変更をチェック"
+          }
+        },
+        {
+          "product_title": "AI引用根拠・照合ゲート｜原文ID・版・引用位置をチェック",
+          "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E5%BC%95%E7%94%A8%E6%A0%B9%E6%8B%A0-%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-%E5%8E%9F%E6%96%87id-%E7%89%88-%E5%BC%95%E7%94%A8%E4%BD%8D%E7%BD%AE%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF",
+          "interface_ref": {
+            "index": "interface-index.json",
+            "product_title": "AI引用根拠・照合ゲート｜原文ID・版・引用位置をチェック"
+          }
+        },
+        {
+          "product_title": "AI納品ZIP・成果物照合ゲート｜ファイルの不足・余分・不一致を検査",
+          "product_url": "https://rise-lab-digital.myshopify.com/products/ai%E7%B4%8D%E5%93%81zip-%E6%88%90%E6%9E%9C%E7%89%A9%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E4%B8%8D%E8%B6%B3-%E4%BD%99%E5%88%86-%E4%B8%8D%E4%B8%80%E8%87%B4%E3%82%92%E6%A4%9C%E6%9F%BB",
+          "interface_ref": {
+            "index": "interface-index.json",
+            "product_title": "AI納品ZIP・成果物照合ゲート｜ファイルの不足・余分・不一致を検査"
+          }
+        }
+      ],
+      "usage_note": "START_HERE.txt と各READMEに沿って別々に実行。各構成品の既存インターフェース、Schema、制約、LICENSEを参照。統合ツール名や新規サーバーはない。",
+      "verification": {
+        "date": "2026-12-26",
+        "status": "passed",
+        "environments": [
+          "Windows Server 2025",
+          "macOS 26.7.3 (arm64)",
+          "Ubuntu 26.04 (Linux)"
+        ],
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "not_verified": [
+          "物理端末（Windows 11等）",
+          "GUI・ブラウザ操作",
+          "個別AIアプリ",
+          "実決済・購入配信",
+          "第三者AIによる発見・自動購入"
+        ],
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "test_summary": "各OSで111 unittest件＋Node.js試験2本、同梱試験スクリプト計6本",
+        "runtime": "Python 3.12 / Node.js 24.24.0",
+        "optional_unrun": []
       }
     }
   ],
