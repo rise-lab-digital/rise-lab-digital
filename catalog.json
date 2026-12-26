@@ -914,6 +914,78 @@
         "test_summary": "27件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
         "optional_unrun": []
+      },
+      "agent_evaluation": {
+        "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/source-navigator/README.md",
+        "free_example_kind": "架空資料の販売版CLI入出力と無料の固定文字列検索との比較を無料閲覧。実行本体・無料試用版ではない。",
+        "inputs": [
+          "利用許可済みテキストと文書ID・版・利用者指定の現行/旧版状態",
+          "検索語グループ（グループ内OR、間AND）",
+          "抜粋は明示要求時のみ"
+        ],
+        "mcp_tools": [
+          "search_versioned_sources"
+        ],
+        "output": {
+          "format": "JSON",
+          "fields": [
+            "status",
+            "matches",
+            "current_match_count",
+            "archived_match_count",
+            "archived_with_matches",
+            "truncated"
+          ],
+          "authorizes_action": false
+        },
+        "synthetic_evaluation": {
+          "cases": [
+            {
+              "condition": "見積有効期限",
+              "status": "FOUND",
+              "current_matches": 2,
+              "archived_matches": 1
+            },
+            {
+              "condition": "紙原本",
+              "status": "ARCHIVED_ONLY",
+              "current_matches": 0,
+              "archived_matches": 1
+            },
+            {
+              "condition": "海外郵送",
+              "status": "NOT_FOUND",
+              "current_matches": 0,
+              "archived_matches": 0
+            },
+            {
+              "condition": "同一文書IDに現行2版",
+              "status": "INVALID",
+              "finding": "MULTIPLE_CURRENT_VERSIONS"
+            },
+            {
+              "condition": "旧版を誤って現行に指定",
+              "limitation": "誤申告の旧版を現行として検索。真正性・承認を判定しない。"
+            }
+          ],
+          "scope": "公開済み2026-12-25 Linux Python 3.12 CLIの架空6検索各10回で同一結果。正しい現行版を別途指定したripgrepの固定文字列検索でも6検索全てで同じ現行行を取得。実務時短・独立第三者の評価は未測定。"
+        },
+        "when_not_to_purchase": "既に版管理と固定文字列検索・必要なJSON化ができる場合は購入不要。宣言された版の整合、旧版ヒット分離と行番号・入力SHA-256を統一JSONで反復利用したい場合に無料閲覧例で比較する。",
+        "permissions": {
+          "local_read_only_check": true,
+          "network_required": false,
+          "hosted_mcp": false,
+          "purchase_execution": false
+        },
+        "license_summary": "正式な利用条件は同梱利用条件と購入時の商品ページで確認。",
+        "purchase_requires": "公式商品ページの最新価格・配信条件を確認し、人間の明示承認または明示的な事前委任と承認済み予算内で判断。直接AI購入は未検証。",
+        "not_verified": [
+          "現行版指定の真正性・意味や承認",
+          "実購入配信・受取ZIP SHA-256",
+          "個別AIアプリでの導入",
+          "独立AIによる発見・購入",
+          "実需・時短"
+        ]
       }
     },
     {
