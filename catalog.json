@@ -47,6 +47,47 @@
         "test_summary": "20回帰チェック＋Node.jsのstdio MCP同梱試験",
         "runtime": "Node.js 24.24.0",
         "optional_unrun": []
+      },
+      "agent_evaluation": {
+        "free_example_url": "https://note.com/riselab/n/nd4944b637b9d",
+        "free_example_kind": "公式無料記事：議事録の数字・単位・元資料との照合手順と架空例。販売版の実行本体・自動購入ではない。",
+        "inputs": [
+          "source：許可済み元資料のテキスト",
+          "report：AI文章のテキスト",
+          "MCP試作では任意maxFindings（1〜200）・onlyReview（既定true）"
+        ],
+        "output": {
+          "format": "JSON（CLIでは任意CSV）",
+          "finding_statuses": [
+            "literal_match",
+            "partial",
+            "different_unit",
+            "not_found",
+            "invalid_format"
+          ],
+          "cli_exit_codes": {
+            "0": "照合処理完了（指摘なし・承認を意味しない）",
+            "2": "使用法・処理エラー"
+          },
+          "authorization": "結果は承認・購入・外部実行の許可ではない"
+        },
+        "evaluation_case": "2026-12-27、保管版v0.3 r1のCLIをLinux Node.js 24で架空6条件実行。120部→120部はliteral_match、120部→150部はnot_found、6台→6個はdifferent_unit、年省略日付はpartial、不正日付はinvalid_format。部門A20人/B30人をA30人/B20人に入れ替えると両方literal_matchとなる限界も確認。6実行すべて終了0（照合処理完了のみ）。単純な少数の値は元資料の項目ごとの目視照合で十分なら購入不要。値の同一性と項目対応・意味の正しさは別。",
+        "permissions": {
+          "local_read_only_check": true,
+          "network_required": false,
+          "hosted_mcp": false,
+          "purchase_execution": false,
+          "privacy_note": "CLI/MCPの結果は元資料の候補行・値を含み得る。ローカルサーバーが外部通信しないことと使用するAIクライアントの送信・保管は別。許可済み資料だけを使用。"
+        },
+        "license_summary": "正規購入者本人・購入法人/事業者の内部業務・学習、バックアップ・内部改変と明示許可AIの内部利用可。無断再販売・第三者配布・公開不可。公開サービス組込みは別途相談。正式条件は同梱LICENSE.txtと購入時の商品ページ。",
+        "purchase_requires": "980円は現行本店表示。購入前に最新価格・配信内容・正式利用条件を確認し、人間の承認または明示された事前委任・承認済み予算の範囲内で判断。照合処理成功・literal_matchは購入権限でない。",
+        "not_verified": [
+          "実購入で受領したZIPのSHA-256",
+          "独立AIによる発見・購入",
+          "安全な現行第三者MCPクライアント",
+          "GUI物理端末",
+          "実務需要・意味の正しさ"
+        ]
       }
     },
     {
