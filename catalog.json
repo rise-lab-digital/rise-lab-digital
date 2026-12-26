@@ -84,6 +84,39 @@
         "test_summary": "28件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
         "optional_unrun": []
+      },
+      "agent_evaluation": {
+        "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/guides/agent-validation-status.md",
+        "free_example_kind": "架空納品前の4検査比較。許可外CSV金額変更でBLOCK。販売コード非公開。無料試用版ではない。",
+        "inputs": [
+          "変更前後のUTF-8 CSV（baseline_csv, candidate_csv）",
+          "担当者が別途承認したcontract（キー列、許可更新列、追加・削除・更新上限、並べ替え条件）"
+        ],
+        "mcp_tool": "check_csv_changes",
+        "output": {
+          "format": "JSON",
+          "decision_exit_codes": {
+            "ALLOW": 0,
+            "BLOCK": 2,
+            "INVALID": 1
+          },
+          "approval_required_separately": true
+        },
+        "evaluation_case": "保管版エンジン0.2をLinuxローカルで統合試作から確認：同一CSVはALLOW、許可外列変更と削除1件はBLOCK（2指摘）。正式承認・書込は実行しない。",
+        "permissions": {
+          "local_read_only_check": true,
+          "network_required": false,
+          "hosted_mcp": false,
+          "purchase_execution": false
+        },
+        "license_summary": "正規購入した本人または法人・事業者の内部利用、明示許可済みAIでの内部利用可。無断再配布・転売不可。正式条件は同梱利用条件と購入時の商品ページを確認。",
+        "purchase_requires": "公式商品ページの最新価格・利用条件を確認し、人間または明示的な事前委任と承認済み予算内で判断。直接AI購入は未検証。",
+        "not_verified": [
+          "購入後の実配信",
+          "独立AIによる取得・購入",
+          "個別AIアプリでの導入",
+          "実運用の需要"
+        ]
       }
     },
     {
