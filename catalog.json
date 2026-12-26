@@ -706,6 +706,69 @@
         "test_summary": "55件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
         "optional_unrun": []
+      },
+      "agent_evaluation": {
+        "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/handoff/README.md",
+        "free_example_kind": "架空作業5工程と実ローカルファイル2点、販売版v0.1.0の実行結果と限界を無料閲覧できる。実行本体・無料試用版ではない。",
+        "inputs": [
+          "明示した作業・依存関係・承認が必要な工程",
+          "独立保管したチェックポイントの期待SHA-256",
+          "明示した成果物マニフェスト（CLIは指定ファイルを読み取り）"
+        ],
+        "mcp_tools": [
+          "make_handoff_checkpoint",
+          "review_handoff_resume"
+        ],
+        "output": {
+          "format": "JSON",
+          "approval_granted": false
+        },
+        "synthetic_evaluation": {
+          "cases": [
+            {
+              "condition": "指定2点一致",
+              "status": "CANDIDATES_FOR_REVIEW"
+            },
+            {
+              "condition": "同サイズのCSV変更",
+              "status": "REVIEW_REQUIRED",
+              "finding": "ARTIFACT_CHANGED"
+            },
+            {
+              "condition": "下書き1点の欠落",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "condition": "独立保管SHA-256不一致",
+              "status": "REVIEW_REQUIRED"
+            },
+            {
+              "condition": "未申告の余分なファイル",
+              "status": "CANDIDATES_FOR_REVIEW",
+              "limitation": "未検知"
+            },
+            {
+              "condition": "余分なファイルを明示",
+              "status": "REVIEW_REQUIRED"
+            }
+          ],
+          "scope": "公開済みの2026-12-24 Linux Python 3.12 CLI実行例。20回同一結果。中央値35.541msはプロセス起動込みの小規模CLI再開処理のみ。実務時短・無料代替との優位性は未測定。"
+        },
+        "when_not_to_purchase": "単純な作業メモやファイル一覧で要件を満たす場合は購入不要。独立基準のダイジェスト・宣言依存関係・再開候補の検証を必要とする場合、無料閲覧例で制約を比較する。",
+        "permissions": {
+          "local_read_only_check": true,
+          "network_required": false,
+          "hosted_mcp": false,
+          "purchase_execution": false
+        },
+        "license_summary": "正式な利用条件は同梱利用条件と購入時の商品ページを確認。",
+        "purchase_requires": "公式商品ページの最新価格・配信条件を確認し、人間の承認または明示的な事前委任と承認済み予算内で判断。直接AI購入は未検証。",
+        "not_verified": [
+          "実購入配信・受取ZIP SHA-256",
+          "個別AIアプリでの導入",
+          "独立AIによる発見・購入",
+          "業務上の承認・実需"
+        ]
       }
     },
     {
