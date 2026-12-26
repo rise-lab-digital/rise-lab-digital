@@ -24,6 +24,16 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 
 いずれも買い切り・ローカル利用の製品です。クラウド即時呼出・個別AIアプリ互換・自動購入・本番実務の時短は未確認です。目的に合うか、対応環境、入出力・制約を確認してください。AIがツールを使用することと購入権限は別です。購入は人・法人が承認するか、明示的に事前委任された予算・権限内でのみ判断します。
 
+## 無料の技術記事 / Technical reading
+
+購入前に検査方法とその限界を理解するための、RISE LAB Digital の公開済みオリジナル記事です。
+
+- [Zenn — 集計の内訳を照合する技術記事](https://zenn.dev/riselab_digital/articles/0280a5e6b628f8)：総計だけでは見逃すグループ別の不一致と、同一グループ内の相殺という限界。
+- [note — AI議事録、数字が違っていない？ 提出前の5分チェック](https://note.com/riselab/n/nd4944b637b9d)：数字・単位・元資料との一致を確認する架空例。
+- [Qiita — PythonでCSVの許可されていない変更を検出する：ID単位で差分を照合](https://qiita.com/riselabdigital/items/6f6756e21da015d0d724)：独立したPython教材、正常・変更・不正入力の検証例。
+
+いずれも技術・確認手順の例であり、実務上の正しさ・効果や独立した利用者による評価を保証しません。
+
 ## 作業別の選び方 / Find tools by task
 
 - **文章の数字・日付／引用箇所の確認** (Evidence & citation verification)：[根拠チェッカー](https://rise-lab-digital.myshopify.com/products/ai%E6%A0%B9%E6%8B%A0%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E8%AD%B0%E4%BA%8B%E9%8C%B2-%E5%A0%B1%E5%91%8A%E6%9B%B8%E3%81%AE%E6%95%B0%E5%AD%97-%E6%97%A5%E4%BB%98%E3%82%92%E5%85%83%E8%B3%87%E6%96%99%E3%81%A8%E7%85%A7%E5%90%88) / [引用根拠ゲート](https://rise-lab-digital.myshopify.com/products/ai%E5%BC%95%E7%94%A8%E6%A0%B9%E6%8B%A0-%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-%E5%8E%9F%E6%96%87id-%E7%89%88-%E5%BC%95%E7%94%A8%E4%BD%8D%E7%BD%AE%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF)
