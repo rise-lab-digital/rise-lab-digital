@@ -268,6 +268,68 @@
         "test_summary": "44件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
         "optional_unrun": []
+      },
+      "agent_evaluation": {
+        "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/zip-delivery/README.md",
+        "free_example_kind": "架空納品ZIPの6条件について標準ZIP整合検査と販売版v0.1.0の実行結果を比較した無料閲覧記録。販売コード、実行用本体は含まない。",
+        "inputs": [
+          "依頼者等が独立管理するmanifest（期待パス、最小・最大バイト数、任意SHA-256）",
+          "ZIP本体（CLIファイル、MCP archive_base64。上限は商品仕様参照）"
+        ],
+        "mcp_tool": "check_zip_deliverables",
+        "output": {
+          "format": "JSON",
+          "status_exit_codes": {
+            "MATCHED": 0,
+            "REVIEW": 1,
+            "INVALID": 2
+          },
+          "approval_granted": false
+        },
+        "synthetic_evaluation": {
+          "cases": [
+            {
+              "condition": "必要3ファイル一致",
+              "status": "MATCHED"
+            },
+            {
+              "condition": "summary.json不足",
+              "status": "REVIEW",
+              "finding": "MISSING_FILE"
+            },
+            {
+              "condition": "draft.txt混入",
+              "status": "REVIEW",
+              "finding": "UNEXPECTED_FILE"
+            },
+            {
+              "condition": "同じサイズで内容変更、独立SHA指定",
+              "status": "REVIEW",
+              "finding": "HASH_MISMATCH"
+            },
+            {
+              "condition": "同じサイズで内容変更、SHAなし",
+              "status": "MATCHED",
+              "limitation": "見逃し"
+            }
+          ],
+          "scope": "既存公開実行記録 Linux/Python 3.12、各条件10回。破損の有無だけでは全条件正常。実務時短・品質改善は未測定。"
+        },
+        "permissions": {
+          "local_read_only_check": true,
+          "network_required": false,
+          "extract_or_execute_archive": false,
+          "hosted_mcp": false,
+          "purchase_execution": false
+        },
+        "license_summary": "正規購入した本人または法人・事業者の内部利用、明示許可済みAIでの内部利用可。無断再配布・転売不可。正式条件は同梱利用条件・商品ページを確認。",
+        "purchase_requires": "公式商品ページの価格・配信・仕様・条件を確認し、人間の承認または明示的に事前委任された予算・権限内で判断する。直接AI購入は未検証。",
+        "not_verified": [
+          "購入後の実配信",
+          "独立AIによる発見・購入",
+          "個別AIアプリでの導入",
+          "実運用の需要"
+        ]
       }
     },
     {
