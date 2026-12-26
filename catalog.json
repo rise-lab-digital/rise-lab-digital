@@ -749,6 +749,65 @@
         "test_summary": "21件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
         "optional_unrun": []
+      },
+      "agent_evaluation": {
+        "free_trial_url": "https://github.com/rise-lab-digital/rise-lab-digital/releases/tag/id-preservation-check-v1.0.0",
+        "free_trial_kind": "実行できる独立無料CLI。変換後の指定1 ID列（文字列型・値・順序・件数・一意性）だけ検査。変換機能・有料版コードなし。無料版だけで足りる場合は購入不要。",
+        "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/data-normalize/README.md",
+        "free_tool_spec_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/free/id-preservation-check/tool.json",
+        "inputs": [
+          "CSV文字列（csv_text）",
+          "独立して確認した列対応・型・必須条件のprofile",
+          "include_records: 必要かつ許可された場合のみ"
+        ],
+        "mcp_tool": "normalize_csv_records",
+        "output": {
+          "format": "JSON",
+          "observed_statuses": [
+            "READY",
+            "REVIEW"
+          ],
+          "record_policy": "異常時全件保留。正常時も明示の値出力設定が必要。"
+        },
+        "synthetic_evaluation": {
+          "paid_cli_version": "0.1.0",
+          "cases": [
+            {
+              "condition": "先頭ゼロ付きID・decimal文字列・任意空欄",
+              "status": "READY",
+              "issue_count": 0
+            },
+            {
+              "condition": "不正整数・日付・真偽値",
+              "status": "REVIEW",
+              "issue_count": 3,
+              "records_included": false
+            },
+            {
+              "condition": "実績列と同型の予定列を取り違え",
+              "status": "READY",
+              "free_id_status": "MATCH",
+              "limitation": "列対応の業務上の正しさは検証せず、架空4行例で行照合に4行または2行の差"
+            }
+          ],
+          "free_cli": "既存v1.0.0公開ケース20件の期待判定・終了コード・指摘一致。Windows/Linuxクラウド回帰/ケース合格、macOS取消。",
+          "scope": "既存公開のLinux Python 3.12架空実行記録。実務時短・実需・独立AI利用は未測定。"
+        },
+        "permissions": {
+          "local_processing": true,
+          "network_required": false,
+          "purchase_execution": false,
+          "hosted_mcp": false,
+          "approval_granted_by_check": false
+        },
+        "license_summary": "正規購入者本人または同一法人の内部業務で明示許可した利用者・AIエージェントによる使用・内部改変可。第三者再配布・転売・別商品提供不可。正式条件は購入時説明と同梱LICENSEを確認。",
+        "purchase_requires": "価格・仕様・配信・正式条件を公式商品ページで確認し、人間の承認または明示委任された予算・権限内で判断する。直接AI購入は未検証。",
+        "not_verified": [
+          "購入後の実配信",
+          "独立AI発見・購入",
+          "個別AIアプリでの導入",
+          "実運用の需要"
+        ]
       }
     },
     {
