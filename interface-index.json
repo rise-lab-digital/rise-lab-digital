@@ -3,8 +3,8 @@
   "version": "1.0",
   "as_of": "2026-12-26",
   "catalog": "catalog.json",
-  "scope_ja": "公開19単品の配信登録名・サイズ一致の保管版ZIPを参照。17単品のローカル独自stdioクライアントでinitializeとtools/listを取得（18ツール）、2単品はCLIのみ。4点セットは既存4単品の収録で新規サーバーなし。2026-12-26の3OSクラウド同梱試験結果を各verificationに記載。購入後の実配信ハッシュ、物理端末・GUI・個別AIアプリ、安全新版SDKでの統合、MCP公式登録、直接AI購入は未確認。",
-  "scope_en": "Metadata observed from matching filename/size local archive copies, not a confirmed buyer download. Raw local stdio initialize and tools/list for 17 standalone products (18 tools); CLI metadata for 2 standalone products. The additional bundle contains four existing tools and has no separate unified MCP server. Cloud CI results dated 2026-12-26 are recorded separately for each product. No hosted API, official registry listing, physical-device/GUI or client compatibility certification, or verified agent purchase.",
+  "scope_ja": "公開19単品の配信登録名・サイズ一致の保管版ZIPを参照。17単品のローカル独自stdioクライアントでinitializeとtools/listを取得（18ツール）、2単品はCLIのみ。4点セットは既存4単品の収録で新規サーバーなし。2026-12-26の3OSクラウド同梱試験結果を各verificationに記載。実課金を伴う購入後の配信ハッシュ、物理端末・GUI・個別AIアプリ、安全新版SDKでの統合、MCP公式登録、直接AI購入は未確認。根拠チェッカーのみ2026-12-27にテスト注文の配信リンクから取得したZIPが原本と一致（実課金なし、詳細は当商品のverification.note）。",
+  "scope_en": "Metadata observed from matching filename/size local archive copies. On 2026-12-27 JST, only the AI evidence checker ZIP downloaded via a test-order delivery link matched the original byte for byte (test=true, no actual charge; see its verification.note). Real paid buyer downloads remain unverified. Raw local stdio initialize and tools/list for 17 standalone products (18 tools); CLI metadata for 2 standalone products. The additional bundle contains four existing tools and has no separate unified MCP server. Cloud CI results dated 2026-12-26 are recorded separately for each product. No hosted API, official registry listing, physical-device/GUI or client compatibility certification, or verified agent purchase.",
   "authorization_ja": "AIの利用と購入権限は別。購入は人間の承認、または明示的に事前委任された予算内のみ。操作・送信・承認を自動許可しない。",
   "authorization_en": "Tool use does not confer purchase or action authority. Human approval or explicit prior delegation within budget required.",
   "schema_note_ja": "signatureは最上位項目名と必須項目だけ。完全なSchemaは購入物または許可済みローカルサーバーのtools/listで確認。出力Schemaが宣言されない製品もある。",
@@ -74,7 +74,7 @@
           "実決済・購入配信",
           "第三者AIによる発見・自動購入"
         ],
-        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
+        "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。 2026-12-27 JST：Shopifyの根拠チェッカー（表示980円）だけをテスト注文（test=true、実請求0円）で検証。購入者用配信リンクから取得したZIP（22,895 bytes、SHA-256: cc778cd7bfd0dafa9ffcfe1809aa772dc4a5d5f7af3c249d82a9b88c46e0a07c）は販売用原本とバイト完全一致。購入者メール受信箱、実課金を伴う購入・配信、他19商品とBOOTHの購入配信は未検証。",
         "test_summary": "20回帰チェック＋Node.jsのstdio MCP同梱試験",
         "runtime": "Node.js 24.24.0",
         "optional_unrun": []
@@ -1006,7 +1006,7 @@
       }
     },
     {
-      "product_title": "【チャッピーがほしい 01】AI作業引き継ぎツール｜中断した仕事のチェックポイント・再開候補整理",
+      "product_title": "AI作業引き継ぎツール｜中断した仕事のチェックポイント・再開候補整理 【チャッピーがほしい 01】",
       "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-01-ai%E4%BD%9C%E6%A5%AD%E5%BC%95%E3%81%8D%E7%B6%99%E3%81%8E%E3%83%84%E3%83%BC%E3%83%AB-%E4%B8%AD%E6%96%AD%E3%81%97%E3%81%9F%E4%BB%95%E4%BA%8B%E3%81%AE%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88-%E5%86%8D%E9%96%8B%E5%80%99%E8%A3%9C%E6%95%B4%E7%90%86",
       "price_jpy": 1480,
       "delivery": "local downloadable ZIP",
@@ -1107,7 +1107,7 @@
       }
     },
     {
-      "product_title": "【チャッピーがほしい 02】AIデータ整形ツール｜CSVから指定型のJSONへ変換",
+      "product_title": "AIデータ整形ツール｜CSVから指定型のJSONへ変換 【チャッピーがほしい 02】",
       "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-02-ai%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%83%84%E3%83%BC%E3%83%AB-csv%E3%81%8B%E3%82%89%E6%8C%87%E5%AE%9A%E5%9E%8B%E3%81%AEjson%E3%81%B8%E5%A4%89%E6%8F%9B",
       "price_jpy": 1480,
       "delivery": "local downloadable ZIP",
@@ -1201,7 +1201,7 @@
       }
     },
     {
-      "product_title": "【チャッピーがほしい 03】AI資料検索・根拠ナビ｜現行版と旧版を分けて該当行を検索",
+      "product_title": "AI資料検索・根拠ナビ｜現行版と旧版を分けて該当行を検索 【チャッピーがほしい 03】",
       "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-03-ai%E8%B3%87%E6%96%99%E6%A4%9C%E7%B4%A2-%E6%A0%B9%E6%8B%A0%E3%83%8A%E3%83%93-%E7%8F%BE%E8%A1%8C%E7%89%88%E3%81%A8%E6%97%A7%E7%89%88%E3%82%92%E5%88%86%E3%81%91%E3%81%A6%E8%A9%B2%E5%BD%93%E8%A1%8C%E3%82%92%E6%A4%9C%E7%B4%A2",
       "price_jpy": 1480,
       "delivery": "local downloadable ZIP",
@@ -1294,7 +1294,7 @@
       }
     },
     {
-      "product_title": "【チャッピーがほしい 04】AIバッチ分割プランナー｜JSONを件数・サイズ上限に合わせて分割",
+      "product_title": "AIバッチ分割プランナー｜JSONを件数・サイズ上限に合わせて分割 【チャッピーがほしい 04】",
       "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-04-ai%E3%83%90%E3%83%83%E3%83%81%E5%88%86%E5%89%B2%E3%83%97%E3%83%A9%E3%83%B3%E3%83%8A%E3%83%BC-json%E3%82%92%E4%BB%B6%E6%95%B0-%E3%82%B5%E3%82%A4%E3%82%BA%E4%B8%8A%E9%99%90%E3%81%AB%E5%90%88%E3%82%8F%E3%81%9B%E3%81%A6%E5%88%86%E5%89%B2",
       "price_jpy": 1480,
       "delivery": "local downloadable ZIP",
@@ -1383,7 +1383,7 @@
       }
     },
     {
-      "product_title": "【チャッピーがほしい 05】AIバッチ結果復元ツール｜IDで照合し元の順番に戻す",
+      "product_title": "AIバッチ結果復元ツール｜IDで照合し元の順番に戻す 【チャッピーがほしい 05】",
       "product_url": "https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-05-ai%E3%83%90%E3%83%83%E3%83%81%E7%B5%90%E6%9E%9C%E5%BE%A9%E5%85%83%E3%83%84%E3%83%BC%E3%83%AB-id%E3%81%A7%E7%85%A7%E5%90%88%E3%81%97%E5%85%83%E3%81%AE%E9%A0%86%E7%95%AA%E3%81%AB%E6%88%BB%E3%81%99",
       "price_jpy": 1480,
       "delivery": "local downloadable ZIP",
