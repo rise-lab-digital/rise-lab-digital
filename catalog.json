@@ -559,6 +559,77 @@
         "optional_unrun": [
           "任意SDK統合試験1スクリプト（標準同梱試験は合格）"
         ]
+      },
+      "agent_evaluation": {
+        "free_example_kind": "公開済みの架空ポリシー・送信予定JSON・実出力と3段階チェックの説明。閲覧用の無料例であり、販売コード・実行可能な無料試用版は含まない。",
+        "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/outbound/README.md",
+        "inputs": [
+          "独立管理したpolicy：論理宛先ID・操作ID・許可項目/型/列挙値/範囲/個数",
+          "許可済みのplan：論理宛先ID・操作ID・payload JSON"
+        ],
+        "mcp_tool": "check_outbound_policy_match",
+        "output": {
+          "format": "JSON",
+          "status_exit_codes": {
+            "MATCHES_POLICY": 0,
+            "REVIEW": 1,
+            "INVALID": 2
+          },
+          "approval_required_separately": true
+        },
+        "synthetic_evaluation": {
+          "date": "2026-12-27",
+          "scope": "Linux Python 3.12.16、保管版0.1.0 r1のCLI、架空6条件。購入者が受領したZIPのSHA照合ではない。",
+          "cases": [
+            {
+              "case": "申告ルール一致",
+              "status": "MATCHES_POLICY",
+              "exit_code": 0
+            },
+            {
+              "case": "count=1001（範囲外）",
+              "status": "REVIEW",
+              "exit_code": 1
+            },
+            {
+              "case": "整数を真偽値の代わりに使用",
+              "status": "REVIEW",
+              "exit_code": 1
+            },
+            {
+              "case": "必須項目欠落",
+              "status": "REVIEW",
+              "exit_code": 1
+            },
+            {
+              "case": "JSON重複キー",
+              "status": "INVALID",
+              "exit_code": 2
+            },
+            {
+              "case": "count=12を13へ変更（範囲内）",
+              "status": "MATCHES_POLICY",
+              "exit_code": 0
+            }
+          ],
+          "limitation": "範囲内の誤った値や実際の送信先、承認、機密混入、実行制御は判定しない。少件数なら人が独立した許可ルールと予定を直接比較でき、無料で足りる場合は購入不要。時間短縮や実績は未測定。"
+        },
+        "permissions": {
+          "local_read_only_check": true,
+          "network_required": false,
+          "hosted_mcp": false,
+          "actual_send": false,
+          "purchase_execution": false,
+          "client_may_log_or_transmit_inputs": true
+        },
+        "license_summary": "正規購入者・法人/事業者の内部反復利用、許可済みAIの内部利用可。無断再配布・転売不可、正式条件は同梱LICENSEと購入時の商品ページを確認。",
+        "purchase_requires": "公式商品ページの現行価格・環境・配信・利用条件を確認し、人間承認または明示的な事前委任と予算内で判断。自動購入未検証。",
+        "not_verified": [
+          "実購入受領ZIP",
+          "第三者AIアプリ",
+          "実際の外部送信・実行制御",
+          "実需要・工数短縮・独立評価"
+        ]
       }
     },
     {
