@@ -1,4 +1,6 @@
-# RISE LAB Digital — AI agent tools
+# RISE LAB Digital｜AIエージェント検証・検算ツール
+
+Local AI agent verification and reconciliation tools
 
 AIエージェント・業務自動化向けのローカル検査ツールの製品案内です。
 AIが実行する作業の根拠、データの変更、外部送信予定、MCPツール宣言、納品物などを確認するための補助ツールを紹介します。
