@@ -498,6 +498,69 @@
         "optional_unrun": [
           "任意SDK統合試験1スクリプト（標準同梱試験は合格）"
         ]
+      },
+      "agent_evaluation": {
+        "free_example_kind": "架空の2親・2子、参照先を1箇所だけ変えて件数を維持した比較。下記入力仕様と実測結果を無料で閲覧できる。販売コード・実行可能な無料試用版は含まない。",
+        "inputs": [
+          "単一JSONのtables（名前付き配列）",
+          "独立して定義したkey_rules（表・フィールド・キー名）とreferences（参照元・参照先キー・親ごとの最小最大件数）"
+        ],
+        "mcp_tool": "check_json_relations",
+        "output": {
+          "format": "JSON",
+          "status_exit_codes": {
+            "MATCHES_DECLARED_RELATIONS": 0,
+            "REVIEW": 1,
+            "INVALID": 2
+          },
+          "approval_required_separately": true
+        },
+        "synthetic_evaluation": {
+          "declared_rule": "projects.id と deliveries.id は一意、deliveries.project_id は projects.id を参照し、各親に子1〜2件",
+          "projects": [
+            "P-1",
+            "P-2"
+          ],
+          "cases": [
+            {
+              "delivery_references": [
+                "P-1",
+                "P-2"
+              ],
+              "status": "MATCHES_DECLARED_RELATIONS",
+              "exit_code": 0,
+              "finding_count": 0
+            },
+            {
+              "delivery_references": [
+                "P-1",
+                "P-9"
+              ],
+              "status": "REVIEW",
+              "exit_code": 1,
+              "finding_count": 2,
+              "counts": {
+                "ORPHAN_REFERENCE": 1,
+                "TOO_FEW_CHILDREN": 1
+              }
+            }
+          ],
+          "test_scope": "2026-12-26 Linux、保管版エンジン0.1.0のローカルCLIで2件実行。どちらも行数4。申告したキー・参照条件以外や正しい参照先の業務上の意味は保証しない。"
+        },
+        "permissions": {
+          "local_read_only_check": true,
+          "network_required": false,
+          "hosted_mcp": false,
+          "purchase_execution": false
+        },
+        "license_summary": "正規購入した本人または法人・事業者の内部利用、明示許可済みAIの内部利用可。無断再配布・転売不可。正式条件は同梱利用条件と購入時の商品ページを確認。",
+        "purchase_requires": "公式商品ページの最新価格・動作環境・配信・利用条件を確認のうえ、人間の承認または明示的な事前委任・承認済み予算内で判断する。直接AI購入は未検証。",
+        "not_verified": [
+          "購入後の実配信",
+          "独立AIによる発見・購入",
+          "個別AIアプリでの導入",
+          "実運用の需要"
+        ]
       }
     },
     {
