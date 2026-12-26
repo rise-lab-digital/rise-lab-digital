@@ -1029,6 +1029,40 @@
         "test_summary": "34件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
         "optional_unrun": []
+      },
+      "agent_evaluation": {
+        "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/batch-planner/README.md",
+        "free_example_kind": "架空5件の入力と実行結果。実行用本体・販売コードなし。",
+        "inputs": [
+          "JSON records（value、任意の連続groupとestimated_tokens）",
+          "limits（件数、正規化UTF-8配列バイト数、任意の推定トークン上限・予約分）",
+          "任意のinclude_payload（既定false）"
+        ],
+        "output": {
+          "format": "JSON",
+          "status_exit_codes": {
+            "PLAN_READY": 0,
+            "NO_PLAN": 1,
+            "INVALID": 2
+          },
+          "authorization": "NOT_AUTHORIZED"
+        },
+        "evaluation_case": "2026-12-27の保管版Linux CLI再試験：上限95バイト・3件・推定55（予約10）で5件を2/2/1件、61/61/31バイト、推定38/45/25に分割。全3バッチのemitでサイズ・SHA-256が一致。上限1件では連続グループを保持できずNO_PLAN、非連続groupはINVALID。固定3件分割は先頭の推定58で超過、固定2件分割は同じ架空例で適合するため、単純な無料手法で足りる場合は購入不要。実API・トークナイザー・料金は未計測。",
+        "permissions": {
+          "local_read_only_check": true,
+          "network_required": false,
+          "hosted_mcp": false,
+          "purchase_execution": false
+        },
+        "license_summary": "購入者本人または同一法人の内部業務における明示許可済み利用者・AI向け。再配布・転売不可。正式条件は同梱利用条件と購入時の商品ページを確認。",
+        "purchase_requires": "公式商品ページで最新価格・配信内容・利用条件を確認し、人間または明示された委任権限・予算の範囲で判断。計画は購入・送信・実行承認にならない。",
+        "not_verified": [
+          "購入後の実配信",
+          "独立AIによる取得・購入",
+          "現行安全版の第三者MCPクライアント",
+          "実APIのサイズ・トークン数・料金",
+          "実運用の需要"
+        ]
       }
     },
     {
