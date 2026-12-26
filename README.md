@@ -3,7 +3,27 @@
 AIエージェント・業務自動化向けのローカル検査ツールの製品案内です。
 AIが実行する作業の根拠、データの変更、外部送信予定、MCPツール宣言、納品物などを確認するための補助ツールを紹介します。
 
-- 公式ショップ: https://rise-lab-digital.myshopify.com/
+## まず無料で試す / Quick start
+
+CSV→JSON変換で商品IDの先頭ゼロが消えていないか、追加ライブラリなしで確認できます。リポジトリを取得し、コードを確認してから以下を実行してください（架空データ）。
+
+```sh
+cd free/id-preservation-check
+python3 check_ids.py --demo match
+python3 check_ids.py --demo review
+```
+
+Linux Python 3.12で実測：正常例は `MATCH`（終了コード0）、IDの数値化・変更例は `REVIEW`（終了コード1）。いずれも `approval_granted: false`。指定したID列の照合であり、変換全体の正しさを保証しません。[詳しい使い方・入力例・検証範囲](free/id-preservation-check/README.md)
+
+## 公式チャネル / Official channels
+
+- [Shopify本店 — 全商品](https://rise-lab-digital.myshopify.com/)
+- [BOOTH店 — 無料サンプルから試す](https://riselab.booth.pm/items/9519389) ／ [BOOTH店トップ](https://riselab.booth.pm/)
+- [X — AIの失敗例・図解](https://x.com/riselab_jp)
+- [Zenn — 技術記事](https://zenn.dev/riselab_digital)
+- [note — 仕事で使うAIの確認手順](https://note.com/riselab)
+- [Qiita — Python・CSVの技術記事](https://qiita.com/riselabdigital)
+
 - [機械可読の商品一覧 (JSON)](catalog.json)
 - **無料で実行できるCLI**：[CSV→JSON ID保持チェック](free/id-preservation-check/README.md) / [AI用の入出力仕様](free/id-preservation-check/tool.json) — 先頭ゼロ・ID型・順序・件数の1列照合。独立した無料ツール、追加API契約不要。
 - [実取得したローカルツール名・入力項目・起動ファイル一覧 (JSON)](interface-index.json) — 17商品18 MCPツール（ローカルstdioの初期化・一覧を確認）、2商品はCLIのみ。公開APIや個別AIアプリ互換の保証ではありません。
