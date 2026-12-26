@@ -15,6 +15,8 @@ python3 check_ids.py --demo review
 
 Linux Python 3.12で実測：正常例は `MATCH`（終了コード0）、IDの数値化・変更例は `REVIEW`（終了コード1）。いずれも `approval_granted: false`。指定したID列の照合であり、変換全体の正しさを保証しません。[詳しい使い方・入力例・検証範囲](free/id-preservation-check/README.md)
 
+**無料CLI v1.0.0の取得：** [正式リリース（無料公開ソース）](https://github.com/rise-lab-digital/rise-lab-digital/releases/tag/id-preservation-check-v1.0.0)。2026-12-26の[クラウド自動検証](https://github.com/rise-lab-digital/rise-lab-digital/actions/runs/51894286843)では、Ubuntu 26.04（Python 3.12.16）と Windows Server 2025（Python 3.12.10）でそれぞれ29回帰試験・架空20例が全件合格しました。macOSジョブは取消で未確認。リリースタグと検証コミットのCLI・試験・架空ケース・仕様のGit blob一致を確認済みです。物理PC、個別AIアプリ、実業務の効果は未検証です。これは無料CLIのみの結果で、有料商品の動作や購入・配信を保証しません。
+
 ## 公式チャネル / Official channels
 
 - [Shopify本店 — 全商品](https://rise-lab-digital.myshopify.com/)
