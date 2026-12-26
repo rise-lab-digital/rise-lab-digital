@@ -46,6 +46,16 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 
 - **AIが集計した群別件数・内訳・合計を再点検** (Grouped aggregate reconciliation)：[架空の正常・入替例と無料の独立検算](examples/aggregate-reconciliation/README.md) — 総計一致でも群の合計が異なる条件を販売版CLIで再現。
 
+## AI成果物の納品前チェック / Output verification bundle
+
+[AI出力後チェック4点セット｜議事録・CSV変更・引用・納品ZIP照合](https://rise-lab-digital.myshopify.com/products/ai%E5%87%BA%E5%8A%9B%E5%BE%8C%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF4%E7%82%B9%E3%82%BB%E3%83%83%E3%83%88-%E8%AD%B0%E4%BA%8B%E9%8C%B2-csv%E5%A4%89%E6%9B%B4-%E5%BC%95%E7%94%A8-%E7%B4%8D%E5%93%81zip%E7%85%A7%E5%90%88) — 2,980円（税込）。数字・日付、CSV許可外変更、引用位置、納品ZIPの4つの独立したローカルツールを収録。2026-12-26時点で通常単品合計3,440円との差は460円（約13%）。既に単品を購入済みの場合は重複に注意してください。統合アプリ・新規MCPサーバー・自動承認サービスではありません。
+
+購入前に [4種類の実行結果と見逃し例](guides/agent-validation-status.md) を確認できます。全検査が合格でも予算と実績の取り違えを見逃す例があり、意味や正式な承認は別途確認が必要です。
+
+## 動作検証 / Verification scope
+
+公開商品は19単品＋4点セットの20商品です。2026-12-26、配信登録ファイル名・サイズと一致する保管版ZIPの同梱自動試験が Windows Server 2025 / macOS 26.7.3 (arm64) / Ubuntu 26.04 (Linux) で合格。各商品の件数・任意未実行試験は [catalog.json](catalog.json) の verification を参照してください。JSON参照整合性・外部送信ポリシーの任意SDK統合試験各1本は未実行。購入者受領ZIPのSHA-256、物理端末（Windows 11等）、GUI、個別AIアプリ、実決済・購入配信は未確認です。独立無料IDチェックの別クラウド試験はWindows/Linux成功、macOSはキャンセルで未確認です。
+
 ## Products / 製品一覧
 
 - [AI根拠チェッカー｜議事録・報告書の数字・日付を元資料と照合](https://rise-lab-digital.myshopify.com/products/ai%E6%A0%B9%E6%8B%A0%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E8%AD%B0%E4%BA%8B%E9%8C%B2-%E5%A0%B1%E5%91%8A%E6%9B%B8%E3%81%AE%E6%95%B0%E5%AD%97-%E6%97%A5%E4%BB%98%E3%82%92%E5%85%83%E8%B3%87%E6%96%99%E3%81%A8%E7%85%A7%E5%90%88) — 980円：AI文章に現れる数字・日付・単位を元テキストと照合
@@ -75,6 +85,8 @@ AIが実行する作業の根拠、データの変更、外部送信予定、MCP
 - [【チャッピーがほしい 05】AIバッチ結果復元ツール｜IDで照合し元の順番に戻す](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-05-ai%E3%83%90%E3%83%83%E3%83%81%E7%B5%90%E6%9E%9C%E5%BE%A9%E5%85%83%E3%83%84%E3%83%BC%E3%83%AB-id%E3%81%A7%E7%85%A7%E5%90%88%E3%81%97%E5%85%83%E3%81%AE%E9%A0%86%E7%95%AA%E3%81%AB%E6%88%BB%E3%81%99) — 1,480円：順不同のバッチ処理結果を事前指定の期待ID順に復元し、欠落・重複・失敗時は全件出力を保留
 
 - [AI集計結果照合ゲート｜CSVの内訳・件数・合計の誤りをチェック](https://rise-lab-digital.myshopify.com/products/ai%E9%9B%86%E8%A8%88%E7%B5%90%E6%9E%9C%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-csv%E3%81%AE%E5%86%85%E8%A8%B3-%E4%BB%B6%E6%95%B0-%E5%90%88%E8%A8%88%E3%81%AE%E8%AA%A4%E3%82%8A%E3%82%92%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF) — 500円：独立元CSV/JSONとAI報告JSONを群別件数・固定小数合計・総計で照合するローカルCLI。MCP/APIなし。元の真正性・同群の相殺などは確認しません。
+
+- [AI出力後チェック4点セット｜議事録・CSV変更・引用・納品ZIP照合](https://rise-lab-digital.myshopify.com/products/ai%E5%87%BA%E5%8A%9B%E5%BE%8C%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF4%E7%82%B9%E3%82%BB%E3%83%83%E3%83%88-%E8%AD%B0%E4%BA%8B%E9%8C%B2-csv%E5%A4%89%E6%9B%B4-%E5%BC%95%E7%94%A8-%E7%B4%8D%E5%93%81zip%E7%85%A7%E5%90%88) — 2,980円：数字・日付、CSV許可範囲、原文ID・引用位置、納品ZIP過不足を4つの独立ツールで確認する買い切りセット。統合アプリではない。
 
 ## AI報告書の数字と対象の取り違え / Number attribution
 
@@ -114,4 +126,4 @@ AIからの自動購入、外部MCPレジストリ掲載は未検証・未実施
 
 This repository contains a product index, synthetic demonstrations and an independent free CLI, not a distribution of the paid tools or a hosted MCP server. The paid product license is provided separately. The tools assist with checks; they do not guarantee safety, factual accuracy, or authorization. Individual AI clients may process or retain inputs independently. Do not provide sensitive or customer data to public examples.
 
-掲載例は架空データです。商品本体・購入者向けファイルは公開しません。価格・仕様は2026年12月25日時点であり、購入前に公式ページを確認してください。
+掲載例は架空データです。商品本体・購入者向けファイルは公開しません。価格・仕様は2026年12月26日時点であり、購入前に公式ページを確認してください。
