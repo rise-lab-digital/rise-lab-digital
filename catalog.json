@@ -758,6 +758,38 @@
         "test_summary": "31件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
         "optional_unrun": []
+      },
+      "agent_evaluation": {
+        "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/aggregate-reconciliation/README.md",
+        "free_example_kind": "架空CSV・正常/異常報告JSON・実出力・標準ライブラリによる無料独立検算例。販売版実行コードは含まない。",
+        "inputs": [
+          "独立管理の元CSV、AI報告JSON、ID・群・金額の列名",
+          "または同梱形式の結合JSON"
+        ],
+        "output": {
+          "format": "JSON",
+          "status_exit_codes": {
+            "MATCH": 0,
+            "REVIEW": 1,
+            "INVALID_INPUT": 2
+          },
+          "approval_granted": false,
+          "counts_and_positions_only": true
+        },
+        "evaluation_case": "架空3行・2群、総計30は同一、群合計の入替えはGROUP_SUM_MISMATCH 2件、正しい報告はMATCH。",
+        "permissions": {
+          "local_read_only_check": true,
+          "network_required": false,
+          "hosted_mcp": false,
+          "purchase_execution": false
+        },
+        "license_summary": "購入者本人または同一法人の内部業務における明示許可済みAIにも利用可。再配布・転売不可。正式条件は同梱利用条件と購入時の商品ページを確認。",
+        "purchase_requires": "公式商品ページで最新価格・配信内容・利用条件を確認し、人間または明示された委任権限・予算の範囲で判断。判定は購入承認にならない。",
+        "not_verified": [
+          "購入後の実配信",
+          "独立AIによる取得・購入",
+          "実運用の需要"
+        ]
       }
     },
     {
