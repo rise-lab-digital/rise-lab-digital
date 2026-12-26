@@ -52,6 +52,7 @@ Linux Python 3.12で実測：正常例は `MATCH`（終了コード0）、IDの�
 
 - [Zenn — 集計の内訳を照合する技術記事](https://zenn.dev/riselab_digital/articles/0280a5e6b628f8)：総計だけでは見逃すグループ別の不一致と、同一グループ内の相殺という限界。
 - [note — AI議事録、数字が違っていない？ 提出前の5分チェック](https://note.com/riselab/n/nd4944b637b9d)：数字・単位・元資料との一致を確認する架空例。
+- [note — AIエージェントの「完了しました」を、そのまま信じないための5つの確認](https://note.com/riselab/n/n41d1557abc49)：架空のJSON親子参照不整合、検査結果の読み方と納品前の確認手順。
 - [Qiita — PythonでCSVの許可されていない変更を検出する：ID単位で差分を照合](https://qiita.com/riselabdigital/items/6f6756e21da015d0d724)：独立したPython教材、正常・変更・不正入力の検証例。
 
 いずれも技術・確認手順の例であり、実務上の正しさ・効果や独立した利用者による評価を保証しません。
