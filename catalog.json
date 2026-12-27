@@ -1,7 +1,7 @@
 {
   "format": "RISE LAB Digital public product index",
   "version": "1.0",
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-27",
   "store_url": "https://rise-lab-digital.myshopify.com/",
   "currency": "JPY",
   "purchase": {
@@ -35,18 +35,36 @@
           "macOS 26.7.3 (arm64)",
           "Ubuntu 26.04 (Linux)"
         ],
-        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP）。12/27のテスト注文ダウンロード照合は別のdelivery_verificationに記録。",
         "not_verified": [
           "物理端末（Windows 11等）",
           "GUI・ブラウザ操作",
           "個別AIアプリ",
-          "実決済・購入配信",
+          "実課金を伴う注文・配信",
+          "購入者メール受信箱",
           "第三者AIによる発見・自動購入"
         ],
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。 2026-12-27 JST：Shopifyの根拠チェッカー（表示980円）だけをテスト注文（test=true、実請求0円）で検証。購入者用配信リンクから取得したZIP（22,895 bytes、SHA-256: cc778cd7bfd0dafa9ffcfe1809aa772dc4a5d5f7af3c249d82a9b88c46e0a07c）は販売用原本とバイト完全一致。購入者メール受信箱、実課金を伴う購入・配信、他19商品とBOOTHの購入配信は未検証。",
         "test_summary": "20回帰チェック＋Node.jsのstdio MCP同梱試験",
         "runtime": "Node.js 24.24.0",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "verified",
+          "test_order_download_verified": true,
+          "tested_at": "2026-12-27",
+          "test_order": true,
+          "actual_charge_jpy": 0,
+          "download_size_bytes": 22895,
+          "sha256": "cc778cd7bfd0dafa9ffcfe1809aa772dc4a5d5f7af3c249d82a9b88c46e0a07c",
+          "matches_sales_original": true,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       },
       "agent_evaluation": {
         "free_example_url": "https://note.com/riselab/n/nd4944b637b9d",
@@ -82,7 +100,8 @@
         "license_summary": "正規購入者本人・購入法人/事業者の内部業務・学習、バックアップ・内部改変と明示許可AIの内部利用可。無断再販売・第三者配布・公開不可。公開サービス組込みは別途相談。正式条件は同梱LICENSE.txtと購入時の商品ページ。",
         "purchase_requires": "980円は現行本店表示。購入前に最新価格・配信内容・正式利用条件を確認し、人間の承認または明示された事前委任・承認済み予算の範囲内で判断。照合処理成功・literal_matchは購入権限でない。",
         "not_verified": [
-          "実購入で受領したZIPのSHA-256",
+          "実課金を伴う購入で受領したZIPのSHA-256",
+          "購入者メール受信箱",
           "独立AIによる発見・購入",
           "安全な現行第三者MCPクライアント",
           "GUI物理端末",
@@ -124,7 +143,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "28件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       },
       "agent_evaluation": {
         "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/guides/agent-validation-status.md",
@@ -195,7 +231,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "46件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -232,7 +285,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "48件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -270,7 +340,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "39件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -308,7 +395,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "44件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       },
       "agent_evaluation": {
         "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/zip-delivery/README.md",
@@ -406,7 +510,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "24件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -443,7 +564,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "25件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -481,7 +619,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "33件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -517,7 +672,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "53件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -558,7 +730,24 @@
         "runtime": "Python 3.12",
         "optional_unrun": [
           "任意SDK統合試験1スクリプト（標準同梱試験は合格）"
-        ]
+        ],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       },
       "agent_evaluation": {
         "free_example_kind": "公開済みの架空ポリシー・送信予定JSON・実出力と3段階チェックの説明。閲覧用の無料例であり、販売コード・実行可能な無料試用版は含まない。",
@@ -671,7 +860,24 @@
         "runtime": "Python 3.12",
         "optional_unrun": [
           "任意SDK統合試験1スクリプト（標準同梱試験は合格）"
-        ]
+        ],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       },
       "agent_evaluation": {
         "free_example_kind": "架空の2親・2子、参照先を1箇所だけ変えて件数を維持した比較。下記入力仕様と実測結果を無料で閲覧できる。販売コード・実行可能な無料試用版は含まない。",
@@ -773,7 +979,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "49件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -817,7 +1040,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "55件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       },
       "agent_evaluation": {
         "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/handoff/README.md",
@@ -923,7 +1163,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "21件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       },
       "agent_evaluation": {
         "free_trial_url": "https://github.com/rise-lab-digital/rise-lab-digital/releases/tag/id-preservation-check-v1.0.0",
@@ -1025,7 +1282,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "27件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       },
       "agent_evaluation": {
         "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/source-navigator/README.md",
@@ -1140,7 +1414,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "34件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       },
       "agent_evaluation": {
         "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/batch-planner/README.md",
@@ -1217,7 +1508,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "33件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       },
       "agent_evaluation": {
         "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/batch-restore/README.md",
@@ -1289,7 +1597,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "31件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       },
       "agent_evaluation": {
         "free_example_url": "https://github.com/rise-lab-digital/rise-lab-digital/blob/main/examples/aggregate-reconciliation/README.md",
@@ -1387,7 +1712,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "各OSで111 unittest件＋Node.js試験2本、同梱試験スクリプト計6本",
         "runtime": "Python 3.12 / Node.js 24.24.0",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       },
       "online_store_url": "https://rise-lab-digital.myshopify.com/products/ai%E5%87%BA%E5%8A%9B%E5%BE%8C%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF4%E7%82%B9%E3%82%BB%E3%83%83%E3%83%88-%E8%AD%B0%E4%BA%8B%E9%8C%B2-csv%E5%A4%89%E6%9B%B4-%E5%BC%95%E7%94%A8-%E7%B4%8D%E5%93%81zip%E7%85%A7%E5%90%88"
     }
