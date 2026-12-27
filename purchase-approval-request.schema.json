@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RISE LAB Digital 購入承認リクエスト（公開提案 v0.2 / Purchase Review Request）",
+  "description": "AIエージェントが人間に購入の可否を尋ねるための提案形式。業界標準ではなく、正式な承認・決済・購入を発行しません。HOLDは確認不足または購入不要の可能性、REVIEW_REQUIREDは人による判断待ちであり、購入許可ではありません。申告値の正しさ、比較総額の計算、実際の利用権限をSchema単体で保証しません。秘匿情報・支払い情報・原文・認証情報を含めず、承認者が公式販売先で必要性・最終総額・予算・権利・重複を再確認してください。無料手段で十分なら購入を求めないでください。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.2"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,100}$"
+    },
+    "requester_role": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "task_need": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "free_evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "result": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "source_url",
+        "method",
+        "result",
+        "limitations"
+      ],
+      "description": "実行した試用と閲覧した公開例を区別する。実行していない場合はその旨を明記する。"
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://rise-lab-digital\\.myshopify\\.com/products/"
+        },
+        "price_observed_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "price_jpy": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "観測日の商品ページ表示価格。最終決済総額ではない。"
+        },
+        "currency": {
+          "const": "JPY"
+        },
+        "purchase_model": {
+          "const": "one_time_purchase"
+        },
+        "license_note": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "title",
+        "url",
+        "price_observed_at",
+        "price_jpy",
+        "currency",
+        "purchase_model",
+        "license_note"
+      ]
+    },
+    "alternatives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "approach": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "tradeoff": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "approach",
+          "tradeoff"
+        ]
+      }
+    },
+    "benefit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "enum": [
+            "hypothesis",
+            "measured"
+          ]
+        },
+        "assumption": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "basis",
+        "assumption",
+        "limitations"
+      ],
+      "description": "実測または仮定を区別し、確認できていない効果を保証しない。"
+    },
+    "data_and_permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "local_processing": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "permissions_and_data": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "unknowns": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "local_processing",
+        "permissions_and_data",
+        "unknowns"
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "HOLD",
+            "REVIEW_REQUIRED"
+          ],
+          "description": "いずれも購入不可。HOLDの場合は不足確認・無料利用・見送りを優先する。"
+        },
+        "human_approval_id": {
+          "type": "null",
+          "description": "リクエスト内では常にnull。実際の承認記録はこの申請から独立した権限経路で管理する。"
+        },
+        "purchase_executed": {
+          "const": false
+        },
+        "approver_action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "status",
+        "human_approval_id",
+        "purchase_executed",
+        "approver_action"
+      ]
+    },
+    "purchase_checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "free_option_sufficient": {
+          "description": "無料・自作で必要条件を満たすか。unknownは未確認。",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "existing_license_overlap": {
+          "description": "セット内の単品を含め既存購入・利用権との重複があるか。",
+          "enum": [
+            "none_confirmed",
+            "overlap",
+            "unknown"
+          ]
+        },
+        "license_terms": {
+          "description": "利用形態に対する現行条件の確認状況。",
+          "enum": [
+            "confirmed",
+            "unknown",
+            "incompatible"
+          ]
+        },
+        "final_total_jpy": {
+          "description": "税込・手数料等を含む購入時総額の確認値。不明ならnull、表示価格で補完しない。",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "alternative_total_jpy": {
+          "description": "同じ必要機能・利用条件で比較できる単品等の追加負担総額。未確認・比較不可はnull。",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "comparison_status": {
+          "description": "同条件の代替手段・総額を比較したか。比較不可なら理由をsummaryに明記。",
+          "enum": [
+            "compared",
+            "not_comparable",
+            "unknown"
+          ]
+        },
+        "budget_jpy": {
+          "description": "許可された予算上限の確認値。不明ならnull。予算の存在は購入許可を意味しない。",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "within_budget": {
+          "description": "確認済み総額と予算を比較した申告。Schemaは金額の大小を検証しない。",
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "比較条件、比較の差、未確認事項、購入不要・見送りの理由、必要な次の確認。"
+        }
+      },
+      "required": [
+        "free_option_sufficient",
+        "existing_license_overlap",
+        "license_terms",
+        "final_total_jpy",
+        "alternative_total_jpy",
+        "comparison_status",
+        "budget_jpy",
+        "within_budget",
+        "summary"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "request_id",
+    "requester_role",
+    "task_need",
+    "free_evaluation",
+    "product",
+    "alternatives",
+    "benefit",
+    "data_and_permissions",
+    "approval",
+    "purchase_checks"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "status": {
+                "const": "REVIEW_REQUIRED"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "purchase_checks": {
+            "properties": {
+              "free_option_sufficient": {
+                "const": "no"
+              },
+              "existing_license_overlap": {
+                "const": "none_confirmed"
+              },
+              "license_terms": {
+                "const": "confirmed"
+              },
+              "final_total_jpy": {
+                "type": "integer"
+              },
+              "budget_jpy": {
+                "type": "integer"
+              },
+              "within_budget": {
+                "const": "yes"
+              },
+              "comparison_status": {
+                "enum": [
+                  "compared",
+                  "not_comparable"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "purchase_checks": {
+            "properties": {
+              "comparison_status": {
+                "const": "compared"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "purchase_checks": {
+            "properties": {
+              "final_total_jpy": {
+                "type": "integer"
+              },
+              "alternative_total_jpy": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "purchase_checks": {
+            "properties": {
+              "comparison_status": {
+                "enum": [
+                  "unknown",
+                  "not_comparable"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "purchase_checks": {
+            "properties": {
+              "alternative_total_jpy": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "purchase_checks": {
+            "properties": {
+              "within_budget": {
+                "enum": [
+                  "yes",
+                  "no"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "purchase_checks": {
+            "properties": {
+              "final_total_jpy": {
+                "type": "integer"
+              },
+              "budget_jpy": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "schema_version": "0.2",
+      "request_id": "DEMO_20261227_001",
+      "requester_role": "架空の社内AI業務支援エージェント",
+      "task_need": "議事録・CSV・引用・納品ZIPの検査が反復発生するため候補を比較する。",
+      "free_evaluation": {
+        "source_url": "https://rise-lab-digital.myshopify.com/blogs/%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9/ai-agent-purchase-approval-bundle-overlap",
+        "method": "架空の記入例。公開記事の購入前比較手順を参照した想定。無料試用を実行した記録ではない。",
+        "result": "単品購入済みの場合はセットの構成と照合する必要がある。",
+        "limitations": "実際の業務需要・端末環境・決済総額・配信は未確認。"
+      },
+      "product": {
+        "title": "AI出力後チェック4点セット｜議事録・CSV変更・引用・納品ZIP照合",
+        "url": "https://rise-lab-digital.myshopify.com/products/ai%E5%87%BA%E5%8A%9B%E5%BE%8C%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF4%E7%82%B9%E3%82%BB%E3%83%83%E3%83%88-%E8%AD%B0%E4%BA%8B%E9%8C%B2-csv%E5%A4%89%E6%9B%B4-%E5%BC%95%E7%94%A8-%E7%B4%8D%E5%93%81zip%E7%85%A7%E5%90%88",
+        "price_observed_at": "2026-12-27",
+        "price_jpy": 2980,
+        "currency": "JPY",
+        "purchase_model": "one_time_purchase",
+        "license_note": "各同梱LICENSEと購入時のストア規約を確認。個別AIアプリ互換・サポート代行・実課金購入配信未確認。"
+      },
+      "alternatives": [
+        {
+          "approach": "標準ライブラリと手作業",
+          "tradeoff": "独立条件が単純なら十分。購入不要の選択肢。"
+        }
+      ],
+      "benefit": {
+        "basis": "hypothesis",
+        "assumption": "4確認で各15分短縮できた場合は60分。時間単価を3000円と仮定すると3000円相当。",
+        "limitations": "実測値・効果保証ではない。利用頻度と導入工数を確認する。"
+      },
+      "data_and_permissions": {
+        "local_processing": "4独立ローカルツール。使用AIクライアントの通信と保管は別途確認。",
+        "permissions_and_data": "許可済み架空または社内資料のみ。秘密や原文を申請に含めない。",
+        "unknowns": "実端末、実課金配信、個別AIへの接続等が未検証。"
+      },
+      "approval": {
+        "status": "HOLD",
+        "human_approval_id": null,
+        "purchase_executed": false,
+        "approver_action": "人間が必要性と無料手段、現行価格・総額、利用条件、重複、予算を確認。申請は承認でも購入指示でもない。"
+      },
+      "purchase_checks": {
+        "free_option_sufficient": "unknown",
+        "existing_license_overlap": "unknown",
+        "license_terms": "unknown",
+        "final_total_jpy": null,
+        "alternative_total_jpy": null,
+        "comparison_status": "unknown",
+        "budget_jpy": null,
+        "within_budget": "unknown",
+        "summary": "表示価格2,980円は観測値。必要な機能、既存権利、同条件の代替手段、および最終総額・予算を確認するまでは購入申請を保留。"
+      }
+    }
+  ]
+}
