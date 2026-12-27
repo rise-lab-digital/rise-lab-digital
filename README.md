@@ -29,6 +29,7 @@ Linux Python 3.12で実測：正常例は `MATCH`（終了コード0）、IDの�
 - [Qiita — Python・CSVの技術記事](https://qiita.com/riselabdigital)
 
 - [機械可読の商品一覧 (JSON)](catalog.json)
+- [AIエージェント向け購入承認リクエスト形式（JSON Schema・架空記入例）](purchase-approval-request.schema.json) — 無料手段、既存権利との重複、同条件の最終総額、利用条件、予算を確認。`HOLD` / `REVIEW_REQUIRED` はいずれも購入許可ではありません。
 - **無料で実行できるCLI**：[CSV→JSON ID保持チェック](free/id-preservation-check/README.md) / [AI用の入出力仕様](free/id-preservation-check/tool.json) — 先頭ゼロ・ID型・順序・件数の1列照合。独立した無料ツール、追加API契約不要。
 - [実取得したローカルツール名・入力項目・起動ファイル一覧 (JSON)](interface-index.json) — 17商品18 MCPツール（ローカルstdioの初期化・一覧を確認）、2商品はCLIのみ。公開APIや個別AIアプリ互換の保証ではありません。
 
