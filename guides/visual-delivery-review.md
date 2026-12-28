@@ -72,16 +72,16 @@ AIエージェントが画像の一部だけを修正するときは、元画像
 | 完成PDFと不要な下書き | REVIEW（余分ファイル） |
 | PDFなし、別ファイル1点 | REVIEW（欠落・余分ファイル） |
 
-同一バイトであっても表示内容や法令適合、正式な承認は保証されません。一つのファイルの確認だけなら標準的なSHA-256計算で十分な場合もあります。ZIP内の過不足・確定済みファイルの照合を繰り返す場合は、[納品ZIP照合の使用例](../examples/zip-delivery/README.md) と [販売中のツールの仕様](https://rise-lab-digital.myshopify.com/products/ai%E7%B4%8D%E5%93%81zip-%E6%88%90%E6%9E%9C%E7%89%A9%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E4%B8%8D%E8%B6%B3-%E4%BD%99%E5%88%86-%E4%B8%8D%E4%B8%80%E8%87%B4%E3%82%92%E6%A4%9C%E6%9F%BB) をご確認ください。未知のZIPの安全性・マルウェア判定は行いません。
+同一バイトであっても表示内容や法令適合、正式な承認は保証されません。一つのファイルの確認だけなら標準的なSHA-256計算で十分な場合もあります。ZIP内の過不足・確定済みファイルの照合を繰り返す場合は、[納品ZIP照合の使用例](../examples/zip-delivery/README.md) と [販売中のツールの仕様](https://rise-lab-digital.com/products/ai%E7%B4%8D%E5%93%81zip-%E6%88%90%E6%9E%9C%E7%89%A9%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E4%B8%8D%E8%B6%B3-%E4%BD%99%E5%88%86-%E4%B8%8D%E4%B8%80%E8%87%B4%E3%82%92%E6%A4%9C%E6%9F%BB) をご確認ください。未知のZIPの安全性・マルウェア判定は行いません。
 
 ## 関連する販売中のローカルツール
 
-- [AI根拠チェッカー](https://rise-lab-digital.myshopify.com/products/ai%E6%A0%B9%E6%8B%A0%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E8%AD%B0%E4%BA%8B%E9%8C%B2-%E5%A0%B1%E5%91%8A%E6%9B%B8%E3%81%AE%E6%95%B0%E5%AD%97-%E6%97%A5%E4%BB%98%E3%82%92%E5%85%83%E8%B3%87%E6%96%99%E3%81%A8%E7%85%A7%E5%90%88)：原資料とテキストの数字・日付を照合（画像やPDFから自動OCRする機能ではありません）。
-- [AI納品ZIP・成果物照合ゲート](https://rise-lab-digital.myshopify.com/products/ai%E7%B4%8D%E5%93%81zip-%E6%88%90%E6%9E%9C%E7%89%A9%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E4%B8%8D%E8%B6%B3-%E4%BD%99%E5%88%86-%E4%B8%8D%E4%B8%80%E8%87%B4%E3%82%92%E6%A4%9C%E6%9F%BB)：独立管理した納品一覧とファイルの過不足・サイズ・指定SHA256を確認。
-- [AIワークフロー完了照合チェッカー](https://rise-lab-digital.myshopify.com/products/ai%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC%E5%AE%8C%E4%BA%86%E7%85%A7%E5%90%88%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E5%BF%85%E9%A0%88%E5%B7%A5%E7%A8%8B-%E4%BE%9D%E5%AD%98%E9%A0%86%E5%BA%8F-%E6%9C%80%E7%B5%82%E8%A8%98%E9%8C%B2%E3%82%92%E7%82%B9%E6%A4%9C)：必須工程と最終記録を照合。
+- [AI根拠チェッカー](https://rise-lab-digital.com/products/ai%E6%A0%B9%E6%8B%A0%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E8%AD%B0%E4%BA%8B%E9%8C%B2-%E5%A0%B1%E5%91%8A%E6%9B%B8%E3%81%AE%E6%95%B0%E5%AD%97-%E6%97%A5%E4%BB%98%E3%82%92%E5%85%83%E8%B3%87%E6%96%99%E3%81%A8%E7%85%A7%E5%90%88)：原資料とテキストの数字・日付を照合（画像やPDFから自動OCRする機能ではありません）。
+- [AI納品ZIP・成果物照合ゲート](https://rise-lab-digital.com/products/ai%E7%B4%8D%E5%93%81zip-%E6%88%90%E6%9E%9C%E7%89%A9%E7%85%A7%E5%90%88%E3%82%B2%E3%83%BC%E3%83%88-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E4%B8%8D%E8%B6%B3-%E4%BD%99%E5%88%86-%E4%B8%8D%E4%B8%80%E8%87%B4%E3%82%92%E6%A4%9C%E6%9F%BB)：独立管理した納品一覧とファイルの過不足・サイズ・指定SHA256を確認。
+- [AIワークフロー完了照合チェッカー](https://rise-lab-digital.com/products/ai%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%95%E3%83%AD%E3%83%BC%E5%AE%8C%E4%BA%86%E7%85%A7%E5%90%88%E3%83%81%E3%82%A7%E3%83%83%E3%82%AB%E3%83%BC-%E5%BF%85%E9%A0%88%E5%B7%A5%E7%A8%8B-%E4%BE%9D%E5%AD%98%E9%A0%86%E5%BA%8F-%E6%9C%80%E7%B5%82%E8%A8%98%E9%8C%B2%E3%82%92%E7%82%B9%E6%A4%9C)：必須工程と最終記録を照合。
 
 いずれも画像編集・生成、自然さ判定、法的保証、購入権限の付与は行いません。購入・外部送信は人の承認または明示的な委任範囲で行ってください。各商品の対応環境や仕様は最新の商品ページで確認してください。
 
-[商品一覧](https://rise-lab-digital.myshopify.com/collections/all)
+[商品一覧](https://rise-lab-digital.com/collections/all)
 
 English summary: Preserve authorized source photos; fix layout and text without changing prices, dates, or terms. Compare against independent source facts and a delivery checklist. The linked tools support checks on structured text, file manifests, and workflow records, not OCR or image generation.

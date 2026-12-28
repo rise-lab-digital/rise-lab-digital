@@ -113,9 +113,9 @@ English: 20 synthetic, pre-labeled local fixtures for the free checker; 5 MATCH 
 
 無料版は**既存の変換結果を1項目だけ照合**し、変換自体はしません。複数列の対応表、整数・小数・日付・真偽値等の型付き変換とレコード出力が必要なら、独立した有料製品の仕様を比較できます。
 
-- [AIデータ整形ツール（買い切り）](https://rise-lab-digital.myshopify.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-02-ai%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%83%84%E3%83%BC%E3%83%AB-csv%E3%81%8B%E3%82%89%E6%8C%87%E5%AE%9A%E5%9E%8B%E3%81%AEjson%E3%81%B8%E5%A4%89%E6%8F%9B?utm_source=github&utm_medium=referral&utm_campaign=free_id_check) — 現行版と対応環境・制約を購入前にご確認ください。無料版だけで足りる場合は購入不要です。
+- [AIデータ整形ツール（買い切り）](https://rise-lab-digital.com/products/%E3%83%81%E3%83%A3%E3%83%83%E3%83%94%E3%83%BC%E3%81%8C%E3%81%BB%E3%81%97%E3%81%84-02-ai%E3%83%87%E3%83%BC%E3%82%BF%E6%95%B4%E5%BD%A2%E3%83%84%E3%83%BC%E3%83%AB-csv%E3%81%8B%E3%82%89%E6%8C%87%E5%AE%9A%E5%9E%8B%E3%81%AEjson%E3%81%B8%E5%A4%89%E6%8F%9B?utm_source=github&utm_medium=referral&utm_campaign=free_id_check) — 現行版と対応環境・制約を購入前にご確認ください。無料版だけで足りる場合は購入不要です。
 - [有料版の実行済み架空例](../../examples/data-normalize/README.md)
-- [AI出力後チェック4点セット](https://rise-lab-digital.myshopify.com/products/ai%E5%87%BA%E5%8A%9B%E5%BE%8C%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF4%E7%82%B9%E3%82%BB%E3%83%83%E3%83%88-%E8%AD%B0%E4%BA%8B%E9%8C%B2-csv%E5%A4%89%E6%9B%B4-%E5%BC%95%E7%94%A8-%E7%B4%8D%E5%93%81zip%E7%85%A7%E5%90%88?utm_source=github&utm_medium=referral&utm_campaign=free_id_check) — 変換後の報告文・CSVの許可外変更・引用・納品ZIPなど、別種類の検査も必要な場合の選択肢。ID保持専用の上限解除版や統合MCPではありません。
+- [AI出力後チェック4点セット](https://rise-lab-digital.com/products/ai%E5%87%BA%E5%8A%9B%E5%BE%8C%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF4%E7%82%B9%E3%82%BB%E3%83%83%E3%83%88-%E8%AD%B0%E4%BA%8B%E9%8C%B2-csv%E5%A4%89%E6%9B%B4-%E5%BC%95%E7%94%A8-%E7%B4%8D%E5%93%81zip%E7%85%A7%E5%90%88?utm_source=github&utm_medium=referral&utm_campaign=free_id_check) — 変換後の報告文・CSVの許可外変更・引用・納品ZIPなど、別種類の検査も必要な場合の選択肢。ID保持専用の上限解除版や統合MCPではありません。
 
 AIが利用者になる場合でも、購入には人の承認または明示的な事前委任と予算が必要です。自動購入は未検証です。
 

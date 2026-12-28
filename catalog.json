@@ -1,7 +1,9 @@
 {
   "format": "RISE LAB Digital public product index",
   "version": "1.0",
-  "as_of": "2026-12-27",
+  "as_of": "2026-12-28",
+  "security_ja": "過去の試験履歴に含まれるPython MCP SDK 1.29.0はクライアント側既知脆弱性の対象。旧版の使用を推奨しない。信頼済みローカルサーバーに限定し、現行のサポート済み修正版とクライアントの設定を利用者が確認。",
+  "security_advisory": "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-rwrf-2pqf-9j8j",
   "store_url": "https://rise-lab-digital.com/",
   "currency": "JPY",
   "purchase": {
