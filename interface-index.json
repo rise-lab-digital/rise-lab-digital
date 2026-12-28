@@ -1,10 +1,10 @@
 {
   "format": "RISE LAB Digital local tool interface index",
   "version": "1.0",
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-28",
   "catalog": "catalog.json",
-  "scope_ja": "公開19単品の配信登録名・サイズ一致の保管版ZIPを参照。17単品のローカル独自stdioクライアントでinitializeとtools/listを取得（18ツール）、2単品はCLIのみ。4点セットは既存4単品の収録で新規サーバーなし。2026-12-26の3OSクラウド同梱試験結果を各verificationに記載。実課金を伴う購入後の配信ハッシュ、物理端末・GUI・個別AIアプリ、安全新版SDKでの統合、MCP公式登録、直接AI購入は未確認。根拠チェッカーのみ2026-12-27にテスト注文の配信リンクから取得したZIPが原本と一致（実課金なし、詳細は当商品のverification.note）。",
-  "scope_en": "Metadata observed from matching filename/size local archive copies. On 2026-12-27 JST, only the AI evidence checker ZIP downloaded via a test-order delivery link matched the original byte for byte (test=true, no actual charge; see its verification.note). Real paid buyer downloads remain unverified. Raw local stdio initialize and tools/list for 17 standalone products (18 tools); CLI metadata for 2 standalone products. The additional bundle contains four existing tools and has no separate unified MCP server. Cloud CI results dated 2026-12-26 are recorded separately for each product. No hosted API, official registry listing, physical-device/GUI or client compatibility certification, or verified agent purchase.",
+  "scope_ja": "公開19単品の配信登録名・サイズ一致の保管版ZIPを参照。17単品のローカル独自stdioクライアントでinitializeとtools/listを取得（18ツール）、2単品はCLIのみ。4点セットは既存4単品の収録で新規サーバーなし。2026-12-26の3OSクラウド同梱試験結果を各verificationに記載。実課金を伴う購入後の配信ハッシュ、物理端末・GUI・個別AIアプリ、安全新版SDKでの統合、MCP公式登録、直接AI購入は未確認。根拠チェッカーのみ2026-12-27にテスト注文の配信リンクから取得したZIPが原本と一致（実課金なし、詳細は当商品のverification.delivery_verificationおよびverification.note）。 本索引の更新日as_ofと実際のインターフェース取得日interface_observed_as_ofを分離。配信確認区分はcatalog.jsonの2026-12-27記録と同期。",
+  "scope_en": "Metadata observed from matching filename/size local archive copies. On 2026-12-27 JST, only the AI evidence checker ZIP downloaded via a test-order delivery link matched the original byte for byte (test=true, no actual charge; see its verification.delivery_verification and verification.note). Real paid buyer downloads remain unverified. Raw local stdio initialize and tools/list for 17 standalone products (18 tools); CLI metadata for 2 standalone products. The additional bundle contains four existing tools and has no separate unified MCP server. Cloud CI results dated 2026-12-26 are recorded separately for each product. No hosted API, official registry listing, physical-device/GUI or client compatibility certification, or verified agent purchase. The index metadata date (as_of) is separate from the original interface observation date (interface_observed_as_of). Delivery states are synced from the 2026-12-27 catalog records.",
   "authorization_ja": "AIの利用と購入権限は別。購入は人間の承認、または明示的に事前委任された予算内のみ。操作・送信・承認を自動許可しない。",
   "authorization_en": "Tool use does not confer purchase or action authority. Human approval or explicit prior delegation within budget required.",
   "schema_note_ja": "signatureは最上位項目名と必須項目だけ。完全なSchemaは購入物または許可済みローカルサーバーのtools/listで確認。出力Schemaが宣言されない製品もある。",
@@ -66,18 +66,36 @@
           "macOS 26.7.3 (arm64)",
           "Ubuntu 26.04 (Linux)"
         ],
-        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP。実購入で受領したファイルのSHA-256は未確認）",
+        "scope": "同梱自動試験（配信登録ファイル名・サイズと一致する保管版ZIP）。12/27のテスト注文ダウンロード照合は別のdelivery_verificationに記録。",
         "not_verified": [
           "物理端末（Windows 11等）",
           "GUI・ブラウザ操作",
           "個別AIアプリ",
-          "実決済・購入配信",
+          "実課金を伴う注文・配信",
+          "購入者メール受信箱",
           "第三者AIによる発見・自動購入"
         ],
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。 2026-12-27 JST：Shopifyの根拠チェッカー（表示980円）だけをテスト注文（test=true、実請求0円）で検証。購入者用配信リンクから取得したZIP（22,895 bytes、SHA-256: cc778cd7bfd0dafa9ffcfe1809aa772dc4a5d5f7af3c249d82a9b88c46e0a07c）は販売用原本とバイト完全一致。購入者メール受信箱、実課金を伴う購入・配信、他19商品とBOOTHの購入配信は未検証。",
         "test_summary": "20回帰チェック＋Node.jsのstdio MCP同梱試験",
         "runtime": "Node.js 24.24.0",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "verified",
+          "test_order_download_verified": true,
+          "tested_at": "2026-12-27",
+          "test_order": true,
+          "actual_charge_jpy": 0,
+          "download_size_bytes": 22895,
+          "sha256": "cc778cd7bfd0dafa9ffcfe1809aa772dc4a5d5f7af3c249d82a9b88c46e0a07c",
+          "matches_sales_original": true,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -165,7 +183,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "28件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -239,7 +274,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "46件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -318,7 +370,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "48件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -393,7 +462,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "39件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -467,7 +553,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "44件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -508,7 +611,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "24件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -583,7 +703,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "25件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -656,7 +793,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "33件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -731,7 +885,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "53件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -816,7 +987,24 @@
         "runtime": "Python 3.12",
         "optional_unrun": [
           "任意SDK統合試験1スクリプト（標準同梱試験は合格）"
-        ]
+        ],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -915,7 +1103,24 @@
         "runtime": "Python 3.12",
         "optional_unrun": [
           "任意SDK統合試験1スクリプト（標準同梱試験は合格）"
-        ]
+        ],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -1002,7 +1207,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "49件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -1103,7 +1325,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "55件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -1197,7 +1436,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "21件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -1290,7 +1546,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "27件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -1379,7 +1652,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "34件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -1455,7 +1745,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "33件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -1497,7 +1804,24 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "31件の同梱自動試験（各OS）",
         "runtime": "Python 3.12",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     },
     {
@@ -1564,12 +1888,31 @@
         "note": "同梱試験の合格であり、意味・真正性・安全性・業務上の承認を保証しない。",
         "test_summary": "各OSで111 unittest件＋Node.js試験2本、同梱試験スクリプト計6本",
         "runtime": "Python 3.12 / Node.js 24.24.0",
-        "optional_unrun": []
+        "optional_unrun": [],
+        "delivery_verification": {
+          "channel": "Shopify online store",
+          "test_order_status": "not_verified",
+          "test_order_download_verified": null,
+          "tested_at": null,
+          "test_order": null,
+          "actual_charge_jpy": null,
+          "download_size_bytes": null,
+          "sha256": null,
+          "matches_sales_original": null,
+          "real_charge_order_status": "not_verified",
+          "real_charge_order_delivery_verified": null,
+          "buyer_email_inbox_status": "not_verified",
+          "buyer_email_inbox_verified": null,
+          "direct_agent_purchase_status": "not_verified",
+          "direct_agent_purchase_verified": null
+        }
       }
     }
   ],
   "license_note": "購入物のLICENSEと公式商品説明を確認。公開メタデータは有料製品本体や再配布の許可ではありません。",
   "price_snapshot_as_of": "2026-12-26T02:06:00+09:00",
-  "price_note_ja": "price_jpyは確認時点の参考価格であり、購入前は公式商品ページの価格を正本として確認してください。仕様の取得日as_ofとは区別します。",
-  "price_note_en": "price_jpy is a compatibility snapshot, not the authoritative purchase price. Confirm on the linked official product page; price_snapshot_as_of is separate from the interface observation date."
+  "price_note_ja": "price_jpyは確認時点の参考価格であり、購入前は公式商品ページの価格を正本として確認してください。仕様の取得日interface_observed_as_ofとは区別します。",
+  "price_note_en": "price_jpy is a compatibility snapshot, not the authoritative purchase price. Confirm on the linked official product page; price_snapshot_as_of is separate from the interface observation date (interface_observed_as_of).",
+  "interface_observed_as_of": "2026-12-26",
+  "delivery_verification_as_of": "2026-12-27"
 }
