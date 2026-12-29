@@ -31,6 +31,7 @@ Linux Python 3.12で実測：正常例は `MATCH`（終了コード0）、IDの�
 - [Zenn — 技術記事](https://zenn.dev/riselab_digital)
 - [note — 仕事で使うAIの確認手順](https://note.com/riselab)
 - [Qiita — Python・CSVの技術記事](https://qiita.com/riselabdigital)
+- [YouTube公式チャンネル — 操作デモ](https://www.youtube.com/@riselabdigital)
 
 - [機械可読の商品一覧 (JSON)](catalog.json)
 - [AIエージェント向け購入承認リクエスト形式（JSON Schema・架空記入例）](purchase-approval-request.schema.json) — 無料手段、既存権利との重複、同条件の最終総額、利用条件、予算を確認。`HOLD` / `REVIEW_REQUIRED` はいずれも購入許可ではありません。
@@ -91,6 +92,8 @@ Linux Python 3.12で実測：正常例は `MATCH`（終了コード0）、IDの�
 [AI出力後チェック4点セット｜議事録・CSV変更・引用・納品ZIP照合](https://rise-lab-digital.com/products/ai%E5%87%BA%E5%8A%9B%E5%BE%8C%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF4%E7%82%B9%E3%82%BB%E3%83%83%E3%83%88-%E8%AD%B0%E4%BA%8B%E9%8C%B2-csv%E5%A4%89%E6%9B%B4-%E5%BC%95%E7%94%A8-%E7%B4%8D%E5%93%81zip%E7%85%A7%E5%90%88) — 2,980円（税込）。数字・日付、CSV許可外変更、引用位置、納品ZIPの4つの独立したローカルツールを収録。2026-12-26時点で通常単品合計3,440円との差は460円（約13%）。既に単品を購入済みの場合は重複に注意してください。統合アプリ・新規MCPサーバー・自動承認サービスではありません。
 
 ### 購入前に操作動画で確認 / Watch the workflow
+
+YouTubeでも無料で視聴できます：[AI根拠チェッカーの操作デモ（38秒）](https://youtu.be/p_ao3H_T0WU) ／ [4点セットの総合操作デモ（約90秒）](https://youtu.be/9kGSNtv-hv0)。
 
 [操作デモ5本を見る（本店の商品ページ）](https://rise-lab-digital.com/products/ai%E5%87%BA%E5%8A%9B%E5%BE%8C%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF4%E7%82%B9%E3%82%BB%E3%83%83%E3%83%88-%E8%AD%B0%E4%BA%8B%E9%8C%B2-csv%E5%A4%89%E6%9B%B4-%E5%BC%95%E7%94%A8-%E7%B4%8D%E5%93%81zip%E7%85%A7%E5%90%88?utm_source=github&utm_medium=referral&utm_campaign=product_demo_video)。根拠チェッカー（約38秒）、CSV変更ゲート（約40秒）、引用根拠照合（約36秒）、納品ZIP照合（約35秒）、4点の総合紹介（約89秒）を掲載しています。金額や日付の不一致、許可外のCSV変更、引用の欠落や不一致、納品ファイル不足・余分を確認し、修正後に再照合する手順を紹介します。
 
